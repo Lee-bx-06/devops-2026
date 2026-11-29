@@ -4,6 +4,7 @@
 - 个人仓库：`https://github.com/Lee-bx-06/devops-2026`，分支 `student/241250053/e13-e14`。
 - 测试日期：2026-11-29。本次记录是 B2 隔离副本实测；正式跨组交接和 RC 门禁尚未完成。
 - 代码基线：`student/241250053/e11-e12` 的 `fde7dd0`；该分支的 PR #64 尚未合入 `main`，本分支在其上增量开发。
+- 追溯：[Issue #65](https://github.com/Lee-bx-06/devops-2026/issues/65)、[PR #66](https://github.com/Lee-bx-06/devops-2026/pull/66)；B2 首次实现提交 `4d29b342b5830e67fad1fa12fa8a5e46cdbf9a83`。
 - 环境：Ubuntu 22.04（WSL）、Docker Desktop、教学镜像 `course-e11e12:241250053`，E14 四服务 Compose 项目 `e14-b2-241250053`。
 
 ## 实现范围
@@ -52,6 +53,8 @@
 ## 候选发布门禁
 
 **状态：候选待发布，未创建 `v0.9-rc` 标签。** 目前只完成 B2 自有项目和三份发放项目的本机验证。仍需 A/B 双方交换真实项目并执行 C1–C8、双方 Review、基于最终已合并提交运行 CI、确认无阻断缺陷，再由组长选择唯一完整 SHA 与镜像 ID 发布 RC。PR #64 未合并时，不能把本分支的结果写成已合并主线门禁。
+
+个人分支提交 `4d29b342b5830e67fad1fa12fa8a5e46cdbf9a83` 的 [E13/E14 CI 运行](https://github.com/Lee-bx-06/devops-2026/actions/runs/46250378092) 已完成，`contracts` 和 `four-services` 均为 `success`。这是 B2 分支门禁，不代替双方跨组验收或合并后的主线门禁。
 
 本文件中的 `work/` 与 `data/` 是可再生的本地证据，不直接提交生成的容器数据或测试项目 Git 仓库；交付归档应附 SHA-256。CI 工作流在每次提交/PR 上重建镜像，运行固定样例和 B2 项目的四服务链路，并上传运行证据。
 
