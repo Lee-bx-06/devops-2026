@@ -46,6 +46,7 @@
 - 固定样例：`work/e14-compose-sample-02/result.json`，`SUCCEEDED`，5 阶段。
 - B2 项目：`work/e14-b2-project-01/result.json`，`SUCCEEDED`，5 阶段。
 - 四服务日志：`work/e14-compose-services.log`，包含 role、job_id、trace_id、status 和 elapsed_ms。
+- 当次四容器镜像 ID：`sha256:da461fd45771b90e2fcad125c2cd2801650979aed45aca80a93434af8bc578c5`，记录于归档中的 `work/e14-compose-ps.json`。本机标签后来发生变化，因此以当次 ID 为准；正式 RC 尚未固定镜像。
 - 运行证据扫描：`work/e14-runtime-scan.log`，285 个文本文件，0 命中，0 错误。
 
 首次四服务运行曾因 Git `dubious ownership` 在 EChecker 阶段失败，证据保留于 `work/e14-compose-sample-01/`；Compose 限域修复后两轮实测通过。本次 Compose 项目已单独 `down`。
@@ -59,3 +60,5 @@
 本文件中的 `work/` 与 `data/` 是可再生的本地证据，不直接提交生成的容器数据或测试项目 Git 仓库；交付归档应附 SHA-256。CI 工作流在每次提交/PR 上重建镜像，运行固定样例和 B2 项目的四服务链路，并上传运行证据。
 
 本机证据归档：`work/B2-E13-E14-241250053-evidence.tar.gz`（1,351,670 字节），SHA-256 `af453d45867bd2e9a4d5d06c0fd2ce1895f2556801acddd21ca760d609150d4e`。归档包含本次的原始请求、输出、日志及 B2 生成的测试项目；不包含教师 ZIP 本身。
+
+CI 在构建后读取完整镜像 ID，把它传给 Compose，并保存 `compose ps` 输出作为镜像身份记录，避免后续标签移动造成复核歧义。

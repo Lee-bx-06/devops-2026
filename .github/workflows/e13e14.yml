@@ -44,14 +44,16 @@ jobs:
             --build-arg DOCKER_CLI_IMAGE=docker:28.5.1-cli@sha256:9190b0613792e658a7783cf14b2d5ace5941bb68ede7276922ea36ee457d76ad \
             -f labs/e11e12/environment/services/buildchecker/Dockerfile \
             -t course-e11e12:999999999 labs/e11e12/environment
+          echo "E14_IMAGE=$(docker image inspect course-e11e12:999999999 --format '{{.Id}}')" >> "$GITHUB_ENV"
           python3 run_e11e12.py prepare
           python3 run_e11e12.py prepare-real
           python3 labs/e13e14/prepare_b2_e13_project.py
       - name: Start four services and run E2E fixture
         run: |
           set -euo pipefail
-          export E14_ROOT="$PWD" E14_IMAGE=course-e11e12:999999999
+          export E14_ROOT="$PWD"
           docker compose -f labs/e13e14/compose.yaml -p e14-ci up -d --wait
+          docker compose -f labs/e13e14/compose.yaml -p e14-ci ps --format json > work/ci-e14-ps.json
           python3 labs/e13e14/orchestrate.py --request data/integration-sample/e12.json --out work/ci-e14
           python3 labs/e13e14/orchestrate.py --request data/b2-e13-project/e12.json --out work/ci-e14-b2-project
           python3 labs/e13e14/scan_runtime_logs.py work/ci-e14 work/ci-e14-b2-project
@@ -60,7 +62,7 @@ jobs:
       - name: Stop only this Compose project
         if: always()
         run: |
-          E14_ROOT="$PWD" E14_IMAGE=course-e11e12:999999999 docker compose -f labs/e13e14/compose.yaml -p e14-ci down
+          E14_ROOT="$PWD" E14_IMAGE="${E14_IMAGE:-course-e11e12:999999999}" docker compose -f labs/e13e14/compose.yaml -p e14-ci down
       - name: Preserve evidence
         if: always()
         uses: actions/upload-artifact@v7.0.2
