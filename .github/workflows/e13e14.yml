@@ -39,10 +39,23 @@ jobs:
           set -euo pipefail
           git config --local user.name 999999999
           git config --local user.email ci@example.invalid
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path('labs/e11e12/environment/services/buildchecker/Dockerfile')
+          text = source.read_text(encoding='utf-8')
+          text = text.replace('https://mirrors.tuna.tsinghua.edu.cn/debian-security',
+                              'https://deb.debian.org/debian-security')
+          text = text.replace('https://mirrors.tuna.tsinghua.edu.cn/debian',
+                              'https://deb.debian.org/debian')
+          text = text.replace('https://pypi.tuna.tsinghua.edu.cn/simple',
+                              'https://pypi.org/simple')
+          Path('work').mkdir(exist_ok=True)
+          Path('work/e14-ci.Dockerfile').write_text(text, encoding='utf-8')
+          PY
           docker build --progress=plain \
             --build-arg BASE_IMAGE=python:3.13-slim@sha256:f82c96458eedc847b233e582eb31336f4954b39cae020b6dcf5b3ed0e5cbcd74 \
             --build-arg DOCKER_CLI_IMAGE=docker:28.5.1-cli@sha256:9190b0613792e658a7783cf14b2d5ace5941bb68ede7276922ea36ee457d76ad \
-            -f labs/e11e12/environment/services/buildchecker/Dockerfile \
+            -f work/e14-ci.Dockerfile \
             -t course-e11e12:999999999 labs/e11e12/environment
           echo "E14_IMAGE=$(docker image inspect course-e11e12:999999999 --format '{{.Id}}')" >> "$GITHUB_ENV"
           python3 run_e11e12.py prepare
