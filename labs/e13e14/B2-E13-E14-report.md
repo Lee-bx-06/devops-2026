@@ -51,14 +51,20 @@
 
 首次四服务运行曾因 Git `dubious ownership` 在 EChecker 阶段失败，证据保留于 `work/e14-compose-sample-01/`；Compose 限域修复后两轮实测通过。本次 Compose 项目已单独 `down`。
 
+另做主动故障注入：将 B2 请求的 `expected_output` 改为 `999`，四服务请求退出码 1，`work/e14-b2-invalid-output/result.json` 为 `FAILED`，DRAFT 返回 422 和明确的输出不符错误；随后使用未修改的 B2 请求，`work/e14-b2-recovery/result.json` 为 `SUCCEEDED` 且五阶段完成，前后 job_id 不同。原始请求、响应、四服务日志、当次 `compose ps` 镜像 ID 和零命中的扫描记录均在 v2 证据归档中；隔离 Compose 项目已再次 `down`。
+
 ## 候选发布门禁
 
 **状态：候选待发布，未创建 `v0.9-rc` 标签。** 目前只完成 B2 自有项目和三份发放项目的本机验证。仍需 A/B 双方交换真实项目并执行 C1–C8、双方 Review、基于最终已合并提交运行 CI、确认无阻断缺陷，再由组长选择唯一完整 SHA 与镜像 ID 发布 RC。PR #64 未合并时，不能把本分支的结果写成已合并主线门禁。
 
 个人分支提交 `4d29b342b5830e67fad1fa12fa8a5e46cdbf9a83` 的 [E13/E14 CI 运行](https://github.com/Lee-bx-06/devops-2026/actions/runs/46250378092) 已完成，`contracts` 和 `four-services` 均为 `success`。这是 B2 分支门禁，不代替双方跨组验收或合并后的主线门禁。
 
+镜像 ID 固定及 CI 官方软件源适配后的提交 `e40f57b95ecba84e7fa04ad71c250accaf4c706d` 对应的 [PR CI 运行](https://github.com/Lee-bx-06/devops-2026/actions/runs/46251030239) 也已通过两个作业。CI 软件源适配只发生在 `work/e14-ci.Dockerfile` 临时副本中；源 Dockerfile、基础镜像 digest、依赖锁和签名校验未改。
+
 本文件中的 `work/` 与 `data/` 是可再生的本地证据，不直接提交生成的容器数据或测试项目 Git 仓库；交付归档应附 SHA-256。CI 工作流在每次提交/PR 上重建镜像，运行固定样例和 B2 项目的四服务链路，并上传运行证据。
 
 本机证据归档：`work/B2-E13-E14-241250053-evidence.tar.gz`（1,351,670 字节），SHA-256 `af453d45867bd2e9a4d5d06c0fd2ce1895f2556801acddd21ca760d609150d4e`。归档包含本次的原始请求、输出、日志及 B2 生成的测试项目；不包含教师 ZIP 本身。
+
+包含 E14 主动故障注入和恢复的最新归档：`work/B2-E13-E14-241250053-evidence-v2.tar.gz`（1,491,172 字节），SHA-256 `29b479237d4b4bed32281e6a7e161a53dbed9a0c287090ea8c6fdd97644a81dc`。交付时优先使用 v2。
 
 CI 在构建后读取完整镜像 ID，把它传给 Compose，并保存 `compose ps` 输出作为镜像身份记录，避免后续标签移动造成复核歧义。
