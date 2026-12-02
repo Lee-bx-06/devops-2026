@@ -94,7 +94,8 @@ class Adapters241250068(unittest.TestCase):
                 'proj/config.h': '#define BASE 10\n',
                 'proj/Makefile': SINGLE_MAKEFILE,
             })
-            got, project = pipeline.snapshot(repo, sha, root / 'snap', root / 'logs', 'proj')
+            got, project = pipeline.snapshot(repo, sha, root/'snap', root/'logs',
+                                             profile='E3_SINGLE_SOURCE', subdir='proj')
             self.assertEqual(got, sha)
             self.assertEqual(project.name, 'proj')
             self.assertTrue((project / 'main.c').is_file())
