@@ -1,5 +1,6 @@
 """E8-E10 teaching profile: explicit C/Make rules, GCC dependency observation."""
 import argparse, csv, difflib, json, re, shutil, subprocess, time
+from functools import cache
 from pathlib import Path
 
 def save(p, data):
@@ -10,6 +11,10 @@ def run(cmd, cwd):
     p=subprocess.run(cmd,cwd=cwd,text=True,capture_output=True,timeout=30)
     if p.returncode: raise ValueError('COMMAND_FAILED '+repr(cmd)+'\n'+p.stdout+p.stderr)
     return p.stdout
+
+@cache
+def compiler_version(cwd):
+    return run(['gcc','--version'],cwd).splitlines()[0]
 
 def fixture(p, style='direct'):
     p.mkdir(parents=True)
@@ -52,7 +57,7 @@ def scan(p, old=None):
     files={x.name:x.read_text() for x in sorted(p.glob('*')) if x.suffix in ['.c','.h']}
     key={'directives':{n:[l for l in t.splitlines() if l.lstrip().startswith('#')] for n,t in files.items()},
          'recipes':[l for l in (p/'Makefile').read_text().splitlines() if l.startswith('\t')],
-         'flags':flags,'compiler':run(['gcc','--version'],p).splitlines()[0]}
+         'flags':flags,'compiler':compiler_version(p)}
     actual={}; refreshed=[]; reused=[]
     for target,source in [('main.o','main.c'),('helper.o','helper.c')]:
         if old and old['key']==key and target in old['actual']:
