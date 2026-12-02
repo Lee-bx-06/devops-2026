@@ -89,10 +89,16 @@ def execute(request, out, job_id=None):
         if mode not in ('e11-a','e11-b','e12'):
             raise Failure('INVALID_REQUEST','Unknown mode')
         profile=request.get('profile')
-        if profile not in (None,'E3_SINGLE_SOURCE_052'):
+        if profile not in (None,'E3_SINGLE_SOURCE_052','E3_SINGLE_SOURCE'):
             raise Failure('INVALID_REQUEST','Unsupported project profile')
         if profile == 'E3_SINGLE_SOURCE_052':
             from real_adapter_241250052 import scan_real,validate_real
+            scan_project=scan_real
+            validate_patch=lambda project,patchfile,evidence:validate_real(
+                project,patchfile,evidence,request.get('expected_output','12'))
+            targets=('main.o',)
+        elif profile == 'E3_SINGLE_SOURCE':
+            from b2_real import scan_real,validate_real
             scan_project=scan_real
             validate_patch=lambda project,patchfile,evidence:validate_real(
                 project,patchfile,evidence,request.get('expected_output','12'))
