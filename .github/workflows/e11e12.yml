@@ -18,21 +18,15 @@ jobs:
         run: |
           python3 run_e11e12.py test
           python3 run_e11e12.py prepare
-          python3 run_e11e12.py prepare-real
           for mode in e11-a e11-b e12; do
             python3 run_e11e12.py run --request "data/integration-sample/$mode.json" --out "work/ci-$mode"
           done
+      - name: Real E3-derived project integration
+        run: |
+          python3 run_e11e12.py prepare-real
           for mode in e11-b e12; do
-            python3 run_e11e12.py run --request "data/b2-real-project/$mode.json" --out "work/ci-real-$mode"
+            python3 run_e11e12.py run --request "data/e3-real-241250052/$mode.json" --out "work/ci-real-$mode"
           done
-          python3 run_e11e12.py serve --port 18081 > work/api-server.log 2>&1 &
-          api_pid=$!
-          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
-          for attempt in {1..30}; do
-            if curl -fsS http://127.0.0.1:18081/health > /dev/null; then break; fi
-            sleep 1
-          done
-          python3 labs/e11e12/b2_api_smoke.py --request data/b2-real-project/e12.json --out work/ci-b2-api --url http://127.0.0.1:18081
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:

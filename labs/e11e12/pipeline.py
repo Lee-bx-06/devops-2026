@@ -55,9 +55,9 @@ def snapshot(repo, revision, dest, logs, profile=None):
     command(['git','checkout','--detach',sha], dest, logs/(dest.name+'-checkout.log'))
     # E8-E10 profile; fail early instead of silently ignoring other targets.
     names = {p.name for p in dest.glob('*.c')}
-    required = {'main.c'} if profile == 'E3_SINGLE_SOURCE' else {'main.c','helper.c'}
+    required = {'main.c'} if profile in ('E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE') else {'main.c','helper.c'}
     if names != required or not (dest/'config.h').is_file():
-        raise Failure('UNSUPPORTED_PROJECT', f'Expected {sorted(required)}, config.h and explicit Make rules')
+        raise Failure('UNSUPPORTED_PROJECT', f'Expected {sorted(required)} and config.h')
     return sha
 
 def full(project, folder):
@@ -90,18 +90,24 @@ def execute(request, out, job_id=None):
         if mode not in ('e11-a','e11-b','e12'):
             raise Failure('INVALID_REQUEST','Unknown mode')
         profile=request.get('profile')
-        if profile not in (None, 'E3_SINGLE_SOURCE'):
+        if profile not in (None,'E3_SINGLE_SOURCE_052','E3_SINGLE_SOURCE'):
             raise Failure('INVALID_REQUEST','Unsupported project profile')
-        if profile == 'E3_SINGLE_SOURCE':
-            from b2_real import scan_real, validate_real
-            scan_project = scan_real
-            validate_patch = lambda p, patchfile, folder: validate_real(
-                p, patchfile, folder, request.get('expected_output', '12'))
-            targets = ('main.o',)
+        if profile == 'E3_SINGLE_SOURCE_052':
+            from real_adapter_241250052 import scan_real,validate_real
+            scan_project=scan_real
+            validate_patch=lambda project,patchfile,evidence:validate_real(
+                project,patchfile,evidence,request.get('expected_output','12'))
+            targets=('main.o',)
+        elif profile == 'E3_SINGLE_SOURCE':
+            from b2_real import scan_real,validate_real
+            scan_project=scan_real
+            validate_patch=lambda project,patchfile,evidence:validate_real(
+                project,patchfile,evidence,request.get('expected_output','12'))
+            targets=('main.o',)
         else:
-            scan_project = scan
-            validate_patch = validate
-            targets = ('main.o','helper.o')
+            scan_project=scan
+            validate_patch=validate
+            targets=('main.o','helper.o')
         repo=Path(request['repo']).resolve()
         if not repo.is_dir():
             raise Failure('INVALID_REQUEST','Repository missing')
