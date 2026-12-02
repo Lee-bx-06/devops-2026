@@ -33,28 +33,32 @@ def commit(p, msg):
 
 def declarations(p):
     text=(p/'Makefile').read_text()
-    variables=dict(re.findall(r'^(\w+)\s*=\s*(.*)$',text,re.M))
+    variables={}
+    for name,value in re.findall(r'^(\w+)\s*[?:+]?=\s*(.*)$',text,re.M):
+        variables[name]=value.strip()
     graph={}
-    for target in ['main.o','helper.o']:
-        m=re.search(r'^'+re.escape(target)+r': ([^\n]*)$',text,re.M)
-        if not m: raise ValueError('UNSUPPORTED_RULE '+target)
-        dep=m[1]
+    for m in re.finditer(r'^([\w][\w./-]*\.o):\s*([^\n]*)$',text,re.M):
+        target=m[1]; dep=m[2]
         for _ in range(8):
             dep=re.sub(r'\$\((\w+)\)',lambda x:variables.get(x[1],x[0]),dep)
         if '$' in dep or '%' in dep or '|' in dep: raise ValueError('UNSUPPORTED_DECLARATION')
         graph[target]=sorted(set(dep.split()))
+    if not graph: raise ValueError('UNSUPPORTED_RULE')
     return graph,variables.get('CFLAGS','')
 
 def scan(p, old=None):
     start=time.perf_counter(); declared,flags=declarations(p)
-    if flags not in ['-O0','-O1','-O0 -DMODE=1']: raise ValueError('UNSUPPORTED_FLAGS')
+    if not re.fullmatch(r'-O[0-3]( -D\w+=\w+)*',flags): raise ValueError('UNSUPPORTED_FLAGS')
     # Conservative invalidation: all local preprocessor lines, source set and recipes.
     files={x.name:x.read_text() for x in sorted(p.glob('*')) if x.suffix in ['.c','.h']}
     key={'directives':{n:[l for l in t.splitlines() if l.lstrip().startswith('#')] for n,t in files.items()},
          'recipes':[l for l in (p/'Makefile').read_text().splitlines() if l.startswith('\t')],
          'flags':flags,'compiler':run(['gcc','--version'],p).splitlines()[0]}
     actual={}; refreshed=[]; reused=[]
-    for target,source in [('main.o','main.c'),('helper.o','helper.c')]:
+    for target in declared:
+        sources=[d for d in declared[target] if d.endswith('.c')]
+        if len(sources)!=1: raise ValueError('UNSUPPORTED_SOURCE')
+        source=sources[0]
         if old and old['key']==key and target in old['actual']:
             actual[target]=old['actual'][target]; reused.append(target)
         else:
@@ -94,7 +98,7 @@ def patch(p,report):
     diff=''.join(difflib.unified_diff(original.splitlines(True),changed.splitlines(True),fromfile='a/Makefile',tofile='b/Makefile'))
     return diff,edits
 
-def validate(p, patchfile, evidence, fail_test=False):
+def validate(p, patchfile, evidence, fail_test=False, expected_output='1', probe=None):
     evidence.mkdir(parents=True); before=(p/'Makefile').read_bytes()
     sandbox=evidence/'sandbox'; shutil.copytree(p,sandbox,ignore=shutil.ignore_patterns('.git','*.o','app'))
     run(['git','init','-b','main'],sandbox)
@@ -106,11 +110,17 @@ def validate(p, patchfile, evidence, fail_test=False):
         run(['git','apply','--check',str(patchfile.resolve())],sandbox); checks['patch_applies']=True
         run(['git','apply',str(patchfile.resolve())],sandbox)
         log=run(['make','clean'],sandbox)+run(['make','app'],sandbox);(evidence/'build.log').write_text(log);checks['build']=True
-        output=run(['./app'],sandbox).strip(); checks['test']=output==('99' if fail_test else '1')
+        output=run(['./app'],sandbox).strip(); checks['test']=output==('99' if fail_test else expected_output)
         # Real header-change build checks the originally broken incremental behavior.
-        time.sleep(1.05); (sandbox/'config.h').write_text('#define VALUE 2\n')
-        (evidence/'incremental.log').write_text(run(['make','app'],sandbox))
-        checks['header_change']=run(['./app'],sandbox).strip()=='2'
+        time.sleep(1.05)
+        if probe:
+            (sandbox/probe['file']).write_text(probe['text'])
+            (evidence/'incremental.log').write_text(run(['make','app'],sandbox))
+            checks['header_change']=run(['./app'],sandbox).strip()==probe['expected']
+        else:
+            (sandbox/'config.h').write_text('#define VALUE 2\n')
+            (evidence/'incremental.log').write_text(run(['make','app'],sandbox))
+            checks['header_change']=run(['./app'],sandbox).strip()=='2'
         recheck=scan(sandbox); save(evidence/'recheck.json',recheck)
         checks['no_missing']=not any(f['type']=='MISSING' for f in recheck['findings'])
     except (ValueError,subprocess.TimeoutExpired) as ex: error=str(ex)
