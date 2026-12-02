@@ -10,18 +10,27 @@ ENV LC_ALL=C.UTF-8 \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-# 固定基础镜像采用 Debian DEB822 源配置；保留发行版及签名校验。
-RUN sed -i \
+# 先尝试国内镜像源；若索引里探测不到所需包（境外 CI 常不可达），回退上游 Debian 源。
+RUN set -eu; \
+    src=/etc/apt/sources.list.d/debian.sources; \
+    cp "$src" /tmp/debian.sources.original; \
+    sed -i \
       -e 's|https\?://deb.debian.org/debian-security|https://mirrors.tuna.tsinghua.edu.cn/debian-security|g' \
       -e 's|https\?://security.debian.org/debian-security|https://mirrors.tuna.tsinghua.edu.cn/debian-security|g' \
       -e 's|https\?://deb.debian.org/debian|https://mirrors.tuna.tsinghua.edu.cn/debian|g' \
-      /etc/apt/sources.list.d/debian.sources \
- && apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=3 update \
- && apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=3 install -y --no-install-recommends gcc make libc6-dev strace git \
- && rm -rf /var/lib/apt/lists/* \
- && dpkg-query -W -f='${Package}=${Version}\n' gcc make libc6-dev strace git > /opt/toolchain.lock \
- && echo "python3=$(python3 -c 'import platform; print(platform.python_version())')" >> /opt/toolchain.lock \
- && echo "arch=$(dpkg --print-architecture)" >> /opt/toolchain.lock
+      "$src"; \
+    apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=1 -o Acquire::http::Timeout=10 -o Acquire::https::Timeout=10 update || true; \
+    ok=1; for p in gcc make libc6-dev strace git; do apt-cache show "$p" >/dev/null 2>&1 || ok=0; done; \
+    if [ "$ok" = 0 ]; then \
+      echo 'CN mirror unusable; falling back to upstream Debian sources' >&2; \
+      cp /tmp/debian.sources.original "$src"; \
+      apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=3 update; \
+    fi; \
+    apt-get -o Acquire::ForceIPv4=true -o Acquire::Retries=3 install -y --no-install-recommends gcc make libc6-dev strace git; \
+    rm -rf /var/lib/apt/lists/*; \
+    dpkg-query -W -f='${Package}=${Version}\n' gcc make libc6-dev strace git > /opt/toolchain.lock; \
+    echo "python3=$(python3 -c 'import platform; print(platform.python_version())')" >> /opt/toolchain.lock; \
+    echo "arch=$(dpkg --print-architecture)" >> /opt/toolchain.lock
 
 COPY requirements-dev.lock /tmp/requirements-dev.lock
 RUN python3 -m pip install \
