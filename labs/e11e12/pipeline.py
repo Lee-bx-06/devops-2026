@@ -49,14 +49,17 @@ def command(argv, cwd, log):
         raise Failure('COMMAND_FAILED', f'{argv[0]} failed; see {log.name}')
     return p.stdout.strip()
 
-def snapshot(repo, revision, dest, logs, subdir=''):
+def snapshot(repo, revision, dest, logs, profile=None, subdir=''):
     sha = command(['git','rev-parse','--verify',revision+'^{commit}'], repo, logs/(dest.name+'-resolve.log'))
     command(['git','clone','--no-hardlinks','--no-checkout',str(repo),str(dest)], repo, logs/(dest.name+'-clone.log'))
     command(['git','checkout','--detach',sha], dest, logs/(dest.name+'-checkout.log'))
-    # 项目可能在仓库子目录里；适配器显式传 subdir，未传时沿用仓库根。
+    # 项目可能位于仓库子目录（适配器显式传 subdir，未传则沿用仓库根）。
     project = dest/subdir if subdir else dest
-    if not list(project.glob('*.c')) or not (project/'Makefile').is_file():
-        raise Failure('UNSUPPORTED_PROJECT', 'Expected at least one C source and a Makefile')
+    # profile 决定必需的源文件集合；E8-E10 为双源，E3 单源 profile 只有 main.c。
+    names = {p.name for p in project.glob('*.c')}
+    required = {'main.c'} if profile in ('E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE') else {'main.c','helper.c'}
+    if names != required or not (project/'config.h').is_file() or not (project/'Makefile').is_file():
+        raise Failure('UNSUPPORTED_PROJECT', f'Expected {sorted(required)} + config.h + Makefile')
     return sha, project
 
 def full(project, folder):
