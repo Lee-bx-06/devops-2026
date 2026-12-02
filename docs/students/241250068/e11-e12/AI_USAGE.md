@@ -13,6 +13,11 @@
 3. 泛化 `declarations/scan`、给 `validate` 加 `expected_output/probe`；
 4. `TypeError: normalized() takes 1 positional argument but 2 were given` 的根因是调用与定义签名不一致，且 `TypeError` 不在 `execute` 捕获列表，故无 `result.json`；
 5. 候选 Dockerfile 只加镜像源 RUN 行，`Dockerfile.broken` 保持纯净。
+6. CI 失败定位：`prepare-real` 的 `Candidate changed required project/build/runtime instructions` 根因不是候选写错，而是新加的 `C1/Dockerfile.broken` 被组内脚本整目录复制覆盖（`WORKDIR` 不一致）；
+7. 提醒 `validate` 默认探针会写 `VALUE 2`，对 `BASE/FEATURE` 项目必须显式传 `probe`，否则 `header_change` 必然失败。
+
+- 采纳：按上述两条修 `prepare_real_241250052.py`（跳过 broken、候选源回退、补 probe）。
+- 拒绝：把 `prepare_candidate` 的逐行校验放宽——那会放过"候选改了构建指令"的情况，等于废掉 DRAFT 判据。
 
 ## 采纳/拒绝及理由
 

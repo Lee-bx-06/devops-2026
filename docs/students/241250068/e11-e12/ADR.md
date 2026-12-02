@@ -18,6 +18,10 @@
 - `lab.declarations()` 改为扫描所有 `^[\w][\w./-]*\.o:` 规则，变量支持 `=`/`:=`/`?=`/`+=`；`scan()` 的源文件由声明依赖里唯一的 `.c` 推导，CFLAGS 白名单改为 `-O[0-3]( -D\w+=\w+)*`。→ 同时支持双文件 profile 与单目标项目。
 - `lab.validate()` 增加 `expected_output` 与 `probe={file,text,expected}`，默认仍为 `1/2+VALUE`。→ 真实项目用“12 → 改 BASE 后 13”证明头文件变化会触发重编译。
 - `pipeline.normalized()` 由硬编码目标改为按 `old['declared']` 过滤。→ 避免 `app` 等链接目标进入发现比较。
+- 环境与组内 fixture 兼容（补充）：
+  - apt 源改为"国内源优先、探测失败回退上游"：`apt-get update` 对部分索引失败只告警（退出码 0），因此用 `apt-cache policy <pkg> | grep -q 'Candidate: [0-9]'` 判断索引是否真可用；代价是境外环境多一次约 20–40 秒的失败探测。
+  - 组内 `prepare_real_241250052.py` 会整目录复制 `e3/fixtures/commits/C1`，本轮新增的 `Dockerfile.broken` 会覆盖 fixture 自带 broken；改为复制时跳过该文件，并要求候选从 broken 派生（COPY/CMD 原样、仅在 `RUN make app` 前加工具链 RUN）。
+  - 未采用"把 broken 迁到 `labs/e11e12/fixtures/` 并给 pipeline 加 `broken` 字段"（更干净）：会让 target 提交与已有证据 `work/e12-real-02`（target=`ee53cb8`）不一致，需要重跑并更换全部 job_id/trace_id，收益不足以抵消返工。
 
 ## 代价与覆盖范围
 

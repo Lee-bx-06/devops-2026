@@ -35,7 +35,7 @@ def main():
     run(["git", "config", "user.email", "241250052@stu.local"], project)
     base = commit(project, "Import published E3 C0 source snapshot")
     for path in (source / "C1").iterdir():
-        if path.is_file():
+        if path.is_file() and path.name != "Dockerfile.broken":
             shutil.copy2(path, project / path.name)
     target = commit(project, "Import published E3 C1 feature-header change")
     candidate = broken.replace(
@@ -74,6 +74,7 @@ def main():
                 "candidate": str(root / "candidate.Dockerfile"),
                 "fixed_report": str(root / "fixed-md.json"),
                 "expected_output": "12",
+                "probe": {"file": "config.h", "text": "#define BASE 11\n", "expected": "13"},
                 "build_timeout": 600,
             },
         )
