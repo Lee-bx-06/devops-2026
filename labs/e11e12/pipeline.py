@@ -92,7 +92,7 @@ def execute(request, out, job_id=None):
         if mode not in ('e11-a','e11-b','e12'):
             raise Failure('INVALID_REQUEST','Unknown mode')
         profile=request.get('profile')
-        if profile not in (None,'E3_SINGLE_SOURCE_052','E3_SINGLE_SOURCE'):
+        if profile not in (None,'course','E3_SINGLE_SOURCE_052','E3_SINGLE_SOURCE'):
             raise Failure('INVALID_REQUEST','Unsupported project profile')
         if profile == 'E3_SINGLE_SOURCE_052':
             from real_adapter_241250052 import scan_real,validate_real
@@ -125,7 +125,9 @@ def execute(request, out, job_id=None):
         if mode in ('e11-b','e12'):
             from draft.autobuild import auto_build
             candidate=Path(request['candidate']).resolve()
-            draft=auto_build(target,candidate,out/'draft-build',request.get('expected_output','1'),timeout=request.get('build_timeout',600))
+            draft=auto_build(target,candidate,out/'draft-build',request.get('expected_output','1'),
+                             timeout=request.get('build_timeout',600),
+                             image_override=request.get('draft_image_override'))
             if draft['status']!='SUCCEEDED':
                 raise Failure('DRAFT_FAILED',draft.get('error','Inspect draft-build logs'))
             stage('draft',target_sha,draft,[out/'draft-build/result.json'])
