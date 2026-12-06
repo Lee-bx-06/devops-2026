@@ -42,9 +42,28 @@ def run(data):
     if out.exists():
         raise ValueError('Output already exists')
     profile = data.get('profile')
+    if profile not in (None, 'E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE'):
+        raise ValueError('Unsupported project profile')
+    if profile == 'E3_SINGLE_SOURCE_052':
+        scan_project = scan_real
+        validate_patch = lambda patchfile, folder: validate_real(
+            project, patchfile, folder, data.get('expected_output', '12'))
+        targets = ('main.o',)
+        default_output = '12'
+    elif profile == 'E3_SINGLE_SOURCE':
+        from b2_real import scan_real as scan_project, validate_real as validate_b2
+        validate_patch = lambda patchfile, folder: validate_b2(
+            project, patchfile, folder, data.get('expected_output', '13'))
+        targets = ('main.o',)
+        default_output = '13'
+    else:
+        scan_project = scan
+        validate_patch = lambda patchfile, folder: validate(project, patchfile, folder)
+        targets = ('main.o', 'helper.o')
+        default_output = '1'
     if ROLE == 'draft':
         candidate = local(data['candidate'], 'data')
-        result = auto_build(project, candidate, out, data.get('expected_output', '1'),
+        result = auto_build(project, candidate, out, data.get('expected_output', default_output),
                             timeout=float(data.get('build_timeout', 600)))
         if result['status'] != 'SUCCEEDED':
             raise ValueError('DRAFT_' + result['status'] + ': ' + str(result.get('error')))
@@ -58,17 +77,14 @@ def run(data):
         base = local(data['base'])
         baseline_graph = local(data['baseline_graph'])
         target_findings = local(data['target_findings'])
-        single_source = profile == 'E3_SINGLE_SOURCE_052'
-        targets = ('main.o',) if single_source else ('main.o', 'helper.o')
-        scan_fn = scan_real if single_source else scan
-        old = scan_fn(base)
+        old = scan_project(base)
         graph = json.loads(baseline_graph.read_text())
         projected = {t: sorted({e['dependency'] for e in graph if e['target'] == t})
                      for t in targets}
         if old['actual'] != projected:
             raise ValueError('Baseline BuildChecker/GCC graph mismatch')
         old['actual'] = projected
-        current = scan_fn(project, old)
+        current = scan_project(project, old)
         reference = json.loads(target_findings.read_text())
         normalize = lambda fs: sorted((x['type'], x['target'], x['dependency']) for x in fs
                                       if x['target'] in targets)
@@ -101,11 +117,7 @@ def run(data):
         candidate = out / 'candidate.patch'
         candidate.write_text(diff, encoding='utf-8')
         save(out / 'repair-plan.json', edits)
-        if profile == 'E3_SINGLE_SOURCE_052':
-            verdict = validate_real(project, candidate, out / 'validation',
-                                    data.get('expected_output', '12'))
-        else:
-            verdict = validate(project, candidate, out / 'validation')
+        verdict = validate_patch(candidate, out / 'validation')
         if not verdict['accepted']:
             raise ValueError('Patch rejected: ' + str(verdict))
         return {'status': 'SUCCEEDED', 'patch': str(candidate),
