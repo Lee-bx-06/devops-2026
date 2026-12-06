@@ -86,7 +86,7 @@ def execute(request, out):
     repo = host_path(request['repo'])
     candidate = host_path(request['candidate'])
     profile = request.get('profile')
-    if profile not in (None, 'E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE'):
+    if profile not in (None, 'course', 'E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE'):
         raise ValueError('Unsupported project profile')
     if not repo.resolve().is_relative_to((ROOT / 'data').resolve()) or not candidate.resolve().is_relative_to((ROOT / 'data').resolve()):
         raise ValueError('Input project and candidate must be in data/')
