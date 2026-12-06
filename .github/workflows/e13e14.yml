@@ -53,6 +53,7 @@ jobs:
         run: |
           set -euo pipefail
           export E14_ROOT="$PWD"
+          mkdir -p work
           docker compose -f labs/e13e14/compose.yaml -p e14-ci up -d --wait
           docker compose -f labs/e13e14/compose.yaml -p e14-ci ps --format json > work/ci-e14-ps.json
           python3 labs/e13e14/orchestrate.py --request data/integration-sample/e12.json --out work/ci-e14
