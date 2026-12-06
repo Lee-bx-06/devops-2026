@@ -1,0 +1,857 @@
+{
+  "schema_version": "e14-compose-1",
+  "job_id": "job-74bf057180bc4a718c1f09d2a165c636",
+  "trace_id": "trace-49d50e89b3f54691a0686b9771bf33cb",
+  "status": "SUCCEEDED",
+  "stages": [
+    {
+      "name": "draft",
+      "artifact": {
+        "uri": "draft.json",
+        "sha256": "36753fe4734971a5824c61c535df852763be3f3615befe1e0d09456ffc4eaaef"
+      }
+    },
+    {
+      "name": "full-check",
+      "artifact": {
+        "uri": "full-check.json",
+        "sha256": "f61e9e77ef5a230b3646c2b45c60d07a954fdcb6cb5199626f6317dbf04bd43b"
+      }
+    },
+    {
+      "name": "incremental-check",
+      "artifact": {
+        "uri": "incremental-check.json",
+        "sha256": "20b124ea9ffe7735c7424dd6b09050fa2655967affcafc117f56ae673fa4e0e6"
+      }
+    },
+    {
+      "name": "repair",
+      "artifact": {
+        "uri": "repair.json",
+        "sha256": "73db32c9afc1e28dc94e13814e4872d1f2488d4ca131707f150a1e5b19e69c1c"
+      }
+    },
+    {
+      "name": "recheck",
+      "artifact": {
+        "uri": "recheck.json",
+        "sha256": "0f80d7d31ac4b1867e3f9fb39e3c4e31b1e4306e04dcadd33c005688564dd37a"
+      }
+    }
+  ],
+  "base_commit": "fa6d2747ad5170f4585657a3904a7ba736ff2e05",
+  "target_commit": "8ce5663309ea274b57e71a080ec89a555b972f6d",
+  "artifacts": [
+    {
+      "uri": "base-project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "base-project/Dockerfile.broken",
+      "sha256": "493f94f95181dd9f4cfb8f47beeed4bfd86e3395ab354742d1d201c409a3e745",
+      "bytes": 122
+    },
+    {
+      "uri": "base-project/Makefile",
+      "sha256": "9206301c23ce4cb93c3fc1434037e475cf69f53e132dc541f6028d05e30258b2",
+      "bytes": 227
+    },
+    {
+      "uri": "base-project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "base-project/extra.h",
+      "sha256": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+      "bytes": 16
+    },
+    {
+      "uri": "base-project/helper.c",
+      "sha256": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+      "bytes": 28
+    },
+    {
+      "uri": "base-project/main.c",
+      "sha256": "0da2f94ca7b27cfeae51e4842a4a39f527929b28a82f40b3796d308cc72c1379",
+      "bytes": 113
+    },
+    {
+      "uri": "base-project/unused.h",
+      "sha256": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37",
+      "bytes": 13
+    },
+    {
+      "uri": "baseline-full/actual-graph.json",
+      "sha256": "9a97909f2c07ff1d3ca9144cb5077c527fba0db977a9ecb1e1442316deb14fe9",
+      "bytes": 1201
+    },
+    {
+      "uri": "baseline-full/build-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "baseline-full/clean-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "baseline-full/clean.log",
+      "sha256": "a76da8f583000fa9357e10035a1d3064eb2b74afe0c8c102ba5850e6824ca061",
+      "bytes": 26
+    },
+    {
+      "uri": "baseline-full/declared-graph.json",
+      "sha256": "29a4c1591ee2aba4fc2b42486c3366a3162918a3f93df8148f5033ae74a7c8e5",
+      "bytes": 1202
+    },
+    {
+      "uri": "baseline-full/findings.json",
+      "sha256": "a47fff0b845c33abb7a5ee27d646956b659d32ba59839ab86840fc63a52dc8b9",
+      "bytes": 2554
+    },
+    {
+      "uri": "baseline-full/make-db.txt",
+      "sha256": "ac17a6f5e270a8581d83dcd906a8c2c3ac6267aa7ce465523acefa9448213d94",
+      "bytes": 28010
+    },
+    {
+      "uri": "baseline-full/processes.json",
+      "sha256": "fc939916226b3a1d4e11305ff8142402ee0333bbbadeca1410f807b44ab4731f",
+      "bytes": 1184
+    },
+    {
+      "uri": "baseline-full/project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "baseline-full/project/Dockerfile.broken",
+      "sha256": "493f94f95181dd9f4cfb8f47beeed4bfd86e3395ab354742d1d201c409a3e745",
+      "bytes": 122
+    },
+    {
+      "uri": "baseline-full/project/Makefile",
+      "sha256": "9206301c23ce4cb93c3fc1434037e475cf69f53e132dc541f6028d05e30258b2",
+      "bytes": 227
+    },
+    {
+      "uri": "baseline-full/project/app",
+      "sha256": "046d971649828a7edbea9e9b47ae60d94fa0601ea524fb5cae492eaf0fb2fd6c",
+      "bytes": 16016
+    },
+    {
+      "uri": "baseline-full/project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "baseline-full/project/extra.h",
+      "sha256": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+      "bytes": 16
+    },
+    {
+      "uri": "baseline-full/project/helper.c",
+      "sha256": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+      "bytes": 28
+    },
+    {
+      "uri": "baseline-full/project/helper.o",
+      "sha256": "961fb66c8af5b2693940ee70546c54ef44408a63fab84d441fc4ac680da6e560",
+      "bytes": 1104
+    },
+    {
+      "uri": "baseline-full/project/main.c",
+      "sha256": "0da2f94ca7b27cfeae51e4842a4a39f527929b28a82f40b3796d308cc72c1379",
+      "bytes": 113
+    },
+    {
+      "uri": "baseline-full/project/main.o",
+      "sha256": "cf88c2521d8cc3f2a3b2c2a765cf8650204c663e820bd134be16d0a31d1583f3",
+      "bytes": 1432
+    },
+    {
+      "uri": "baseline-full/project/unused.h",
+      "sha256": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37",
+      "bytes": 13
+    },
+    {
+      "uri": "baseline-full/trace/t.35",
+      "sha256": "61e5f21ba7260d7bb70a916a44087b2338f50c415c885b0c0f39f2fda9418869",
+      "bytes": 7909
+    },
+    {
+      "uri": "baseline-full/trace/t.36",
+      "sha256": "a321c05d8689919a0e83cbc8ab0d03aaa22395b39f095c416406d7309d8a079d",
+      "bytes": 10625
+    },
+    {
+      "uri": "baseline-full/trace/t.37",
+      "sha256": "055108ab8b0a4ba341bb99f9cb898c042fd15bf2bda6e4d6b4eeff88b05a6b00",
+      "bytes": 54167
+    },
+    {
+      "uri": "baseline-full/trace/t.38",
+      "sha256": "41cd89102b1ac67dd7d37968d6604d42bad61c32761bce63dec111d4ebb75546",
+      "bytes": 2374
+    },
+    {
+      "uri": "baseline-full/trace/t.39",
+      "sha256": "4fca65a1fe4008a47a192fab14d1e6698bdf49113bb19e7f22a30b12e9307dd9",
+      "bytes": 10620
+    },
+    {
+      "uri": "baseline-full/trace/t.40",
+      "sha256": "f7613fa1cc63197a545bb8fbba21a3ca2bdef69fe06c9cb4df26c8d2661fe26b",
+      "bytes": 9319
+    },
+    {
+      "uri": "baseline-full/trace/t.41",
+      "sha256": "0eeed490c2ad7d3647f76b537b414e95e7295310c6d0ac6bf6f7c2388d22951a",
+      "bytes": 2390
+    },
+    {
+      "uri": "baseline-full/trace/t.42",
+      "sha256": "94ae14ade598c4aeda6ac8a3c9713d4c07ecf2b3f4d6defd1045e6c3fe9dbc8a",
+      "bytes": 12991
+    },
+    {
+      "uri": "baseline-full/trace/t.43",
+      "sha256": "6c333fe6bb8d215e201837edfd6484cb4bae88b4c4380608b1a42d83f9e3c718",
+      "bytes": 11956
+    },
+    {
+      "uri": "baseline-full/trace/t.44",
+      "sha256": "b06e84d178a532eb3736686f37c6528b7d60ecb38e1be717a19e9ef15655b696",
+      "bytes": 16550
+    },
+    {
+      "uri": "baseline-response.json",
+      "sha256": "2f13bc9687e5303420378e8b23a4f98e1643f79aec24276c5b5ae2dbfe610fd5",
+      "bytes": 2861
+    },
+    {
+      "uri": "draft-build/cleanup-stderr.log",
+      "sha256": "896f65860c1729f6c9c92c39be01fd074fd59c4014b75f8cc6fbd7c27a830af1",
+      "bytes": 112
+    },
+    {
+      "uri": "draft-build/cleanup.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "draft-build/iter-01/Dockerfile",
+      "sha256": "d7779ef1fb4681829c7fa2dd0e4444c16742cc29feaf481330ebd86d47827a88",
+      "bytes": 194
+    },
+    {
+      "uri": "draft-build/iter-01/build-stderr.log",
+      "sha256": "8dd6ab78c44ac7c0bc1c1ebf5afaaaf2ad7e5f4c10208256956875ec093bd7cc",
+      "bytes": 1396
+    },
+    {
+      "uri": "draft-build/iter-01/build-stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "draft-build/iter-02/Dockerfile",
+      "sha256": "bb6759c275b50c56ce5bf88465deec7d4e8cbde9e2019c8954346bab1fa7a830",
+      "bytes": 503
+    },
+    {
+      "uri": "draft-build/iter-02/build-stderr.log",
+      "sha256": "3a0f5192753b9c50070d7066303a1c66de865c2ebaaef28f3ef7607d5770d6a4",
+      "bytes": 1981
+    },
+    {
+      "uri": "draft-build/iter-02/build-stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "draft-build/iter-02/image-inspect.json",
+      "sha256": "2f762f53dd9d00949f8611f458e9510d7790187d6550f45e91b93da3c0ff29a5",
+      "bytes": 2479
+    },
+    {
+      "uri": "draft-build/iter-02/inspect-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "draft-build/project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "draft-build/project/Dockerfile.broken",
+      "sha256": "493f94f95181dd9f4cfb8f47beeed4bfd86e3395ab354742d1d201c409a3e745",
+      "bytes": 122
+    },
+    {
+      "uri": "draft-build/project/Makefile",
+      "sha256": "9206301c23ce4cb93c3fc1434037e475cf69f53e132dc541f6028d05e30258b2",
+      "bytes": 227
+    },
+    {
+      "uri": "draft-build/project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "draft-build/project/extra.h",
+      "sha256": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+      "bytes": 16
+    },
+    {
+      "uri": "draft-build/project/helper.c",
+      "sha256": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+      "bytes": 28
+    },
+    {
+      "uri": "draft-build/project/main.c",
+      "sha256": "1e2e75d84a5a28f44438792dbb33ce888a09fad6597094d998ebaf34fa784312",
+      "bytes": 132
+    },
+    {
+      "uri": "draft-build/project/unused.h",
+      "sha256": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37",
+      "bytes": 13
+    },
+    {
+      "uri": "draft-build/result.json",
+      "sha256": "d8be7dc42235afe0b90dd846f5d47388d093f3734f52368102ee65ba1cebe650",
+      "bytes": 2583
+    },
+    {
+      "uri": "draft-build/verify-container-id.txt",
+      "sha256": "7cd50887ac621b238fac1ae281f3950d3eca1ba3be52efdea84676b3005ad3ca",
+      "bytes": 64
+    },
+    {
+      "uri": "draft-build/verify-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "draft-build/verify.log",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "uri": "draft-response.json",
+      "sha256": "c6ffb5ffe230ccaf8e80ad155291b1ac9b0c583bdf9a80b0856ba9d04656c220",
+      "bytes": 2846
+    },
+    {
+      "uri": "draft.json",
+      "sha256": "36753fe4734971a5824c61c535df852763be3f3615befe1e0d09456ffc4eaaef",
+      "bytes": 3222
+    },
+    {
+      "uri": "final-full/actual-graph.json",
+      "sha256": "0b014a4a2f77662a5ff1c9c47194c55168b351bc948d210119f9481813f05670",
+      "bytes": 1442
+    },
+    {
+      "uri": "final-full/build-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "final-full/clean-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "final-full/clean.log",
+      "sha256": "a76da8f583000fa9357e10035a1d3064eb2b74afe0c8c102ba5850e6824ca061",
+      "bytes": 26
+    },
+    {
+      "uri": "final-full/declared-graph.json",
+      "sha256": "a2e1a9e08f4f002f53f9158113cbf49996b27406f4c2798053ad38bbe564ffb7",
+      "bytes": 1757
+    },
+    {
+      "uri": "final-full/findings.json",
+      "sha256": "a5f6839065d7488315dd06c8ce204bcf5e7c8e3ac2b7b560d070eee59c3a6d57",
+      "bytes": 2039
+    },
+    {
+      "uri": "final-full/make-db.txt",
+      "sha256": "aa22d4ae4055ca18b9f9eda0c667a097fd7d8edacce30288df0e65cbe2e561ca",
+      "bytes": 28499
+    },
+    {
+      "uri": "final-full/processes.json",
+      "sha256": "8c97812e46737a21b79a048cd2581ac2ed59d560b48b7119402a8a4157fd3a78",
+      "bytes": 1184
+    },
+    {
+      "uri": "final-full/project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "final-full/project/Dockerfile.broken",
+      "sha256": "493f94f95181dd9f4cfb8f47beeed4bfd86e3395ab354742d1d201c409a3e745",
+      "bytes": 122
+    },
+    {
+      "uri": "final-full/project/Makefile",
+      "sha256": "0f81bca34c5eba59329155cda11ac564ea0d05abc646badbb8ce831814805db0",
+      "bytes": 244
+    },
+    {
+      "uri": "final-full/project/app",
+      "sha256": "046d971649828a7edbea9e9b47ae60d94fa0601ea524fb5cae492eaf0fb2fd6c",
+      "bytes": 16016
+    },
+    {
+      "uri": "final-full/project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "final-full/project/extra.h",
+      "sha256": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+      "bytes": 16
+    },
+    {
+      "uri": "final-full/project/helper.c",
+      "sha256": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+      "bytes": 28
+    },
+    {
+      "uri": "final-full/project/helper.o",
+      "sha256": "961fb66c8af5b2693940ee70546c54ef44408a63fab84d441fc4ac680da6e560",
+      "bytes": 1104
+    },
+    {
+      "uri": "final-full/project/main.c",
+      "sha256": "1e2e75d84a5a28f44438792dbb33ce888a09fad6597094d998ebaf34fa784312",
+      "bytes": 132
+    },
+    {
+      "uri": "final-full/project/main.o",
+      "sha256": "cf88c2521d8cc3f2a3b2c2a765cf8650204c663e820bd134be16d0a31d1583f3",
+      "bytes": 1432
+    },
+    {
+      "uri": "final-full/project/unused.h",
+      "sha256": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37",
+      "bytes": 13
+    },
+    {
+      "uri": "final-full/trace/t.65",
+      "sha256": "1c0dae49d52c46f14e13f9eb2f71da73281e84b2e63aa776a30199159c2afdb0",
+      "bytes": 8064
+    },
+    {
+      "uri": "final-full/trace/t.66",
+      "sha256": "13e359eef760f36bbc7feac6cd27f7d9ef8d5734a60c7f7ffadefbeddf4dd58b",
+      "bytes": 10626
+    },
+    {
+      "uri": "final-full/trace/t.67",
+      "sha256": "a622bc216767f6191299b2bcfbba5059044521a858e1d5d7509f97400f261cc1",
+      "bytes": 53821
+    },
+    {
+      "uri": "final-full/trace/t.68",
+      "sha256": "c247278187873f49f3c5b3a8966fb4d2c4b745866b69df9816b3d287a1b1f006",
+      "bytes": 2374
+    },
+    {
+      "uri": "final-full/trace/t.69",
+      "sha256": "968df6af6f5aeb536f3cd59e2707dd24b87fdc6c6206f24b010886c793855e82",
+      "bytes": 10608
+    },
+    {
+      "uri": "final-full/trace/t.70",
+      "sha256": "818ef23182f8d68215db26708b0c2593b9eb765ed012bed2230e174f0fbee1d9",
+      "bytes": 9310
+    },
+    {
+      "uri": "final-full/trace/t.71",
+      "sha256": "7a7e8abc097b37ea6b4524a8523aba139a2341a5dfa27b394866475a59e4b5c4",
+      "bytes": 2390
+    },
+    {
+      "uri": "final-full/trace/t.72",
+      "sha256": "6f485ccb595139a4a10ae0e95ba7c0e0ea42d47a73c13ae09e7b19a724f42cba",
+      "bytes": 12967
+    },
+    {
+      "uri": "final-full/trace/t.73",
+      "sha256": "5e5581067d0405e088656c7ccf9cccb332369ff0a1f584bc86722c3a8319ac2e",
+      "bytes": 11982
+    },
+    {
+      "uri": "final-full/trace/t.74",
+      "sha256": "b7a7d942e3716942102757ebf914a804e0f1098b8c925eff0f790b734c59afc8",
+      "bytes": 16502
+    },
+    {
+      "uri": "full-check.json",
+      "sha256": "f61e9e77ef5a230b3646c2b45c60d07a954fdcb6cb5199626f6317dbf04bd43b",
+      "bytes": 7432
+    },
+    {
+      "uri": "incremental/baseline-cache.json",
+      "sha256": "2a311e7fb85f3df9bbfb6eceb9b9444f992091c1dd2a104e25f0b74bd9205d07",
+      "bytes": 1395
+    },
+    {
+      "uri": "incremental/incremental-check.json",
+      "sha256": "83f14c443e28a1ee06ec38e95abb38b269850b1d49db28cf40e50c0e45dd68d7",
+      "bytes": 1896
+    },
+    {
+      "uri": "incremental-check.json",
+      "sha256": "20b124ea9ffe7735c7424dd6b09050fa2655967affcafc117f56ae673fa4e0e6",
+      "bytes": 775
+    },
+    {
+      "uri": "incremental-response.json",
+      "sha256": "b4d61829e3bad733bd18d93fcbd60d4c94fe0dec311b88011783010478f661e1",
+      "bytes": 499
+    },
+    {
+      "uri": "logs/base-project-checkout.log",
+      "sha256": "ec982c45d5996a05896da7df4a63771a834d881301355a642d3e515e95bd6091",
+      "bytes": 38
+    },
+    {
+      "uri": "logs/base-project-clone.log",
+      "sha256": "477b7fc14c68bed061c522523cde1d2508f3644c1417d1d8908a8f85c28e6e3a",
+      "bytes": 99
+    },
+    {
+      "uri": "logs/base-project-resolve.log",
+      "sha256": "591062864f7a378f3f7c20a1b4eabd78cb9296b2cdc6eef3ac505a29d8ad0b5d",
+      "bytes": 41
+    },
+    {
+      "uri": "logs/target-project-checkout.log",
+      "sha256": "82aa6f1554982c9a3285685c20459b56a018e99a356b4b9c09696a6ffce9244c",
+      "bytes": 58
+    },
+    {
+      "uri": "logs/target-project-clone.log",
+      "sha256": "959169f4bd4d60158ec5166378fd68b8929982715ddaf78eb58f6b169784d038",
+      "bytes": 101
+    },
+    {
+      "uri": "logs/target-project-resolve.log",
+      "sha256": "3a1ea6086f6c21c2946f3d1ec2bcbe61408b7b8e449d3366070b8c8334cbf49f",
+      "bytes": 41
+    },
+    {
+      "uri": "recheck-response.json",
+      "sha256": "2554f55a4c1a7ffcf057a144604acbdcf176b26b078820e43148f0706993c032",
+      "bytes": 2293
+    },
+    {
+      "uri": "recheck.json",
+      "sha256": "0f80d7d31ac4b1867e3f9fb39e3c4e31b1e4306e04dcadd33c005688564dd37a",
+      "bytes": 2853
+    },
+    {
+      "uri": "repair-response.json",
+      "sha256": "b3138a9b07c38e0614867dce79779caacc7146bafa1f384e35ea20ed47b54d7d",
+      "bytes": 449
+    },
+    {
+      "uri": "repair-work/candidate.patch",
+      "sha256": "88074f66c291dcad1344c48f6a2b9ddd42d235d9d0415c85fb33310c5b7cb2af",
+      "bytes": 274
+    },
+    {
+      "uri": "repair-work/repair-plan.json",
+      "sha256": "76dc27c26c1c0935713f95fa702465478fcb116b054ad3ab77f873140f85a199",
+      "bytes": 172
+    },
+    {
+      "uri": "repair-work/validation/build.log",
+      "sha256": "df6c3464c6f68c3bc524d4f7cbbda0eeff5247fa931347baac34a884ed79cedc",
+      "bytes": 113
+    },
+    {
+      "uri": "repair-work/validation/incremental.log",
+      "sha256": "1ee4d4ecdbb3f223a8e24b1395bb0dd948280a884f7d91aa23c962404c068e7f",
+      "bytes": 55
+    },
+    {
+      "uri": "repair-work/validation/recheck.json",
+      "sha256": "ff291cb9da5e2a248358218979e7f4cdb8fc0f37034cae9aa85760e74d9dd70f",
+      "bytes": 1321
+    },
+    {
+      "uri": "repair-work/validation/sandbox/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "repair-work/validation/sandbox/Dockerfile.broken",
+      "sha256": "493f94f95181dd9f4cfb8f47beeed4bfd86e3395ab354742d1d201c409a3e745",
+      "bytes": 122
+    },
+    {
+      "uri": "repair-work/validation/sandbox/Makefile",
+      "sha256": "0f81bca34c5eba59329155cda11ac564ea0d05abc646badbb8ce831814805db0",
+      "bytes": 244
+    },
+    {
+      "uri": "repair-work/validation/sandbox/app",
+      "sha256": "6a4a3450fc86affb969e7bc669337c4509452999cb2e49321a8fe40863e261e1",
+      "bytes": 16016
+    },
+    {
+      "uri": "repair-work/validation/sandbox/config.h",
+      "sha256": "69973c572daaea0005b15535dffa2f73cfac069a6f179fbca2ed88737355cd9b",
+      "bytes": 16
+    },
+    {
+      "uri": "repair-work/validation/sandbox/extra.h",
+      "sha256": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+      "bytes": 16
+    },
+    {
+      "uri": "repair-work/validation/sandbox/helper.c",
+      "sha256": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+      "bytes": 28
+    },
+    {
+      "uri": "repair-work/validation/sandbox/helper.o",
+      "sha256": "961fb66c8af5b2693940ee70546c54ef44408a63fab84d441fc4ac680da6e560",
+      "bytes": 1104
+    },
+    {
+      "uri": "repair-work/validation/sandbox/main.c",
+      "sha256": "1e2e75d84a5a28f44438792dbb33ce888a09fad6597094d998ebaf34fa784312",
+      "bytes": 132
+    },
+    {
+      "uri": "repair-work/validation/sandbox/main.o",
+      "sha256": "a2d01a76cec633ec5a868a1eb3e07a6b5ace3565147aa057f76c551f902241c0",
+      "bytes": 1432
+    },
+    {
+      "uri": "repair-work/validation/sandbox/unused.h",
+      "sha256": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37",
+      "bytes": 13
+    },
+    {
+      "uri": "repair-work/validation/validation.json",
+      "sha256": "0aedd844e45d87669ff3c7ad42fcb15414453a14882df2fa6335997367390c37",
+      "bytes": 223
+    },
+    {
+      "uri": "repair.json",
+      "sha256": "73db32c9afc1e28dc94e13814e4872d1f2488d4ca131707f150a1e5b19e69c1c",
+      "bytes": 706
+    },
+    {
+      "uri": "request.json",
+      "sha256": "cebd49f204c3a6052d7921ee2268a3471ee505347800b31601c06b7ee0ed7b8d",
+      "bytes": 368
+    },
+    {
+      "uri": "target-full/actual-graph.json",
+      "sha256": "4694a6434d748a2f54a3d3e941f027c2d26c66dfcbde3fe55c4cd0435d3590ef",
+      "bytes": 1442
+    },
+    {
+      "uri": "target-full/build-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "target-full/clean-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "target-full/clean.log",
+      "sha256": "a76da8f583000fa9357e10035a1d3064eb2b74afe0c8c102ba5850e6824ca061",
+      "bytes": 26
+    },
+    {
+      "uri": "target-full/declared-graph.json",
+      "sha256": "29a4c1591ee2aba4fc2b42486c3366a3162918a3f93df8148f5033ae74a7c8e5",
+      "bytes": 1202
+    },
+    {
+      "uri": "target-full/findings.json",
+      "sha256": "71d4df9f273c8551a9b18392754c801d647590c1c42d6b57dccc5cacfeb08fe8",
+      "bytes": 3080
+    },
+    {
+      "uri": "target-full/make-db.txt",
+      "sha256": "101eafbb6c1181ad937c0283577f32be5630633ee2fedb0011bc7fdaa0f143f1",
+      "bytes": 28004
+    },
+    {
+      "uri": "target-full/processes.json",
+      "sha256": "80b45071483ed90b3df305eb2887c032fe0c80f80db99c3d15163251dcc459da",
+      "bytes": 1184
+    },
+    {
+      "uri": "target-full/project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "target-full/project/Dockerfile.broken",
+      "sha256": "493f94f95181dd9f4cfb8f47beeed4bfd86e3395ab354742d1d201c409a3e745",
+      "bytes": 122
+    },
+    {
+      "uri": "target-full/project/Makefile",
+      "sha256": "9206301c23ce4cb93c3fc1434037e475cf69f53e132dc541f6028d05e30258b2",
+      "bytes": 227
+    },
+    {
+      "uri": "target-full/project/app",
+      "sha256": "046d971649828a7edbea9e9b47ae60d94fa0601ea524fb5cae492eaf0fb2fd6c",
+      "bytes": 16016
+    },
+    {
+      "uri": "target-full/project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "target-full/project/extra.h",
+      "sha256": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+      "bytes": 16
+    },
+    {
+      "uri": "target-full/project/helper.c",
+      "sha256": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+      "bytes": 28
+    },
+    {
+      "uri": "target-full/project/helper.o",
+      "sha256": "961fb66c8af5b2693940ee70546c54ef44408a63fab84d441fc4ac680da6e560",
+      "bytes": 1104
+    },
+    {
+      "uri": "target-full/project/main.c",
+      "sha256": "1e2e75d84a5a28f44438792dbb33ce888a09fad6597094d998ebaf34fa784312",
+      "bytes": 132
+    },
+    {
+      "uri": "target-full/project/main.o",
+      "sha256": "cf88c2521d8cc3f2a3b2c2a765cf8650204c663e820bd134be16d0a31d1583f3",
+      "bytes": 1432
+    },
+    {
+      "uri": "target-full/project/unused.h",
+      "sha256": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37",
+      "bytes": 13
+    },
+    {
+      "uri": "target-full/trace/t.50",
+      "sha256": "595155e100970b86c025cdf2a1498ca0bec8cc391857ba49bb82815915e65ff4",
+      "bytes": 7905
+    },
+    {
+      "uri": "target-full/trace/t.51",
+      "sha256": "e0bf190f81d7142cbabee31de322e676398f9eed9d1ea2d0f815051b9d52be15",
+      "bytes": 10617
+    },
+    {
+      "uri": "target-full/trace/t.52",
+      "sha256": "95a2a3d606f24a62c236fb8fe8da5c54a5712485c3ea86bdb8333f36b5b4b07b",
+      "bytes": 53824
+    },
+    {
+      "uri": "target-full/trace/t.53",
+      "sha256": "307a66bfc8901785b795838dc9848166e16b08d624d746cf591b44be19002ae8",
+      "bytes": 2374
+    },
+    {
+      "uri": "target-full/trace/t.54",
+      "sha256": "3525b6ca99d70282d7e20a6e129939391bb6ff51648f590bd53cb1edb3ae114c",
+      "bytes": 10612
+    },
+    {
+      "uri": "target-full/trace/t.55",
+      "sha256": "6390adb4b23c18a486a78e17b8582dc50661c718756e83023e259a89a3b82f67",
+      "bytes": 9313
+    },
+    {
+      "uri": "target-full/trace/t.56",
+      "sha256": "bb6636766f842fd1f82e8bc075dfa475844d8550778ac000565373ec40868304",
+      "bytes": 2390
+    },
+    {
+      "uri": "target-full/trace/t.57",
+      "sha256": "4b9bcba1fabcc0cc595c7d913b5f0881371766ce889bb20d027a863029f8899d",
+      "bytes": 12975
+    },
+    {
+      "uri": "target-full/trace/t.58",
+      "sha256": "7da48076eea1d62a3ac5311c8ca44d493dce7a49afb225b845f8c31f2273830a",
+      "bytes": 11969
+    },
+    {
+      "uri": "target-full/trace/t.59",
+      "sha256": "bc46527f60faf20b1a819582ceeb2aef5758c5d4216c66f4cade8391ace27e3d",
+      "bytes": 16518
+    },
+    {
+      "uri": "target-project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "target-project/Dockerfile.broken",
+      "sha256": "493f94f95181dd9f4cfb8f47beeed4bfd86e3395ab354742d1d201c409a3e745",
+      "bytes": 122
+    },
+    {
+      "uri": "target-project/Makefile",
+      "sha256": "0f81bca34c5eba59329155cda11ac564ea0d05abc646badbb8ce831814805db0",
+      "bytes": 244
+    },
+    {
+      "uri": "target-project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "target-project/extra.h",
+      "sha256": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+      "bytes": 16
+    },
+    {
+      "uri": "target-project/helper.c",
+      "sha256": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+      "bytes": 28
+    },
+    {
+      "uri": "target-project/main.c",
+      "sha256": "1e2e75d84a5a28f44438792dbb33ce888a09fad6597094d998ebaf34fa784312",
+      "bytes": 132
+    },
+    {
+      "uri": "target-project/unused.h",
+      "sha256": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37",
+      "bytes": 13
+    },
+    {
+      "uri": "target-response.json",
+      "sha256": "5e67040d65ff843e3c8a596fdf972b5a001bc377b465acb273b6743b55c490d3",
+      "bytes": 3435
+    }
+  ]
+}

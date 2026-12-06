@@ -1,0 +1,13 @@
+{
+  "status": "SUCCEEDED",
+  "job_id": "job-d3900117619f47bfac1e537f3fb5df9b",
+  "trace_id": "trace-5c5aeb962e26463b8a96697ae0fd15ae",
+  "target_commit": "1829fa2593ab209f53beecc0f781f1b5e0ab5a9f",
+  "stages": [
+    "draft",
+    "full-check",
+    "incremental-check",
+    "repair",
+    "recheck"
+  ]
+}
