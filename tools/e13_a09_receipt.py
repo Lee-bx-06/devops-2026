@@ -150,27 +150,50 @@ def write_requests() -> int:
     return 0
 
 
+def pick_out(base: Path) -> Path:
+    """Reuse a successful output directory; otherwise pick the next free name."""
+    if not base.exists():
+        return base
+    result = base / 'result.json'
+    if result.is_file():
+        try:
+            if json.loads(result.read_text(encoding='utf-8')).get('status') == 'SUCCEEDED':
+                print('reuse existing ' + base.relative_to(ROOT).as_posix())
+                return base
+        except json.JSONDecodeError:
+            pass
+    index = 2
+    while True:
+        candidate = base.with_name(f'{base.name}-{index:02d}')
+        if not candidate.exists():
+            print(f'previous attempt kept at {base.relative_to(ROOT).as_posix()}; '
+                  f'new output {candidate.relative_to(ROOT).as_posix()}')
+            return candidate
+        index += 1
+
+
 def run_pipeline(request: Path, out: Path, python: str) -> tuple[int, dict]:
-    if out.exists():
-        print(f'skip existing {out.relative_to(ROOT).as_posix()}')
-        result = json.loads((out / 'result.json').read_text(encoding='utf-8'))
-        return 0 if result.get('status') == 'SUCCEEDED' else 1, result
     console = out.parent / (out.name + '.console.log')
     console.parent.mkdir(parents=True, exist_ok=True)
     proc = subprocess.run([python, 'run_e11e12.py', 'run', '--request', str(request),
                            '--out', str(out.relative_to(ROOT))],
                           cwd=ROOT, capture_output=True, text=True)
     console.write_text(proc.stdout + proc.stderr, encoding='utf-8')
-    print(f'{request.name} exit={proc.returncode} log={console.relative_to(ROOT).as_posix()}')
+    print(f'{request.name} exit={proc.returncode} out={out.relative_to(ROOT).as_posix()} '
+          f'log={console.relative_to(ROOT).as_posix()}')
     result_path = out / 'result.json'
     result = json.loads(result_path.read_text(encoding='utf-8')) if result_path.is_file() else {}
+    error = result.get('error')
+    if isinstance(error, dict) and error.get('code') == 'DRAFT_FAILED':
+        print('DRAFT_FAILED: if the build log shows apt/network failures, replace '
+              'data/e13-a09/candidate.Dockerfile with a mirror-reachable variant '
+              '(A09 allows this; record the new SHA-256) and rerun.')
     return proc.returncode, result
 
 
-def envelope_check(result: dict) -> dict:
-    run = Path(ROOT / 'work') / 'e13-a09-c1-b-01'
-    evidence = run / 'fixed-md-input.json'
-    check = {'envelope_present': evidence.is_file()}
+def envelope_check(out: Path) -> dict:
+    evidence = out / 'fixed-md-input.json'
+    check = {'evidence_dir': out.relative_to(ROOT).as_posix(), 'envelope_present': evidence.is_file()}
     if evidence.is_file():
         envelope = json.loads(evidence.read_text(encoding='utf-8'))
         source = envelope.get('source_report')
@@ -216,9 +239,15 @@ def cmd_run(args: argparse.Namespace) -> int:
     if code:
         return code
     last = {}
-    code, last['e11-b'] = run_pipeline(DEST / 'request-b09.json', ROOT / 'work' / 'e13-a09-c1-b-01', args.python)
-    check = envelope_check(last['e11-b'])
+    out_b = pick_out(ROOT / 'work' / 'e13-a09-c1-b-01')
+    code, last['e11-b'] = run_pipeline(DEST / 'request-b09.json', out_b, args.python)
+    check = envelope_check(out_b)
     print('envelope check: ' + json.dumps(check, ensure_ascii=False))
+    candidate_sha = sha(DEST / 'candidate.Dockerfile')
+    a09_candidate = '584e5a98463d399c07a71fc8b8f3826e0369c4b773e825b3a1fb44b52b3bc521'
+    if candidate_sha != a09_candidate:
+        print('note: candidate.Dockerfile was adapted locally; '
+              f'sha256 {candidate_sha} != A09 manifest {a09_candidate}')
     receipt = {
         'schema_version': 'e13-a09-receipt-1',
         'student': args.sid,
@@ -226,6 +255,8 @@ def cmd_run(args: argparse.Namespace) -> int:
         'host': platform.platform(),
         'archive_sha256': ARCHIVE_SHA,
         'report_sha256': REPORT_SHA,
+        'candidate_sha256_used': candidate_sha,
+        'a09_candidate_sha256': a09_candidate,
         'a09_source_report': SOURCE_REPORT,
         'envelope_check': check,
     }
