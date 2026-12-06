@@ -69,9 +69,12 @@ def verify_archive(archive: Path) -> int:
     if got != ARCHIVE_SHA:
         return fail(f'archive sha256 mismatch, expected {ARCHIVE_SHA}')
     with tarfile.open(archive, 'r:gz') as handle:
-        bad = handle.testzip()
-        if bad is not None:
-            return fail(f'corrupt member: {bad}')
+        for member in handle.getmembers():
+            if member.isfile():
+                stream = handle.extractfile(member)
+                if stream is None:
+                    return fail(f'unreadable member: {member.name}')
+                stream.read()  # tarfile raises on truncated or corrupt members
         for name, want in MEMBERS.items():
             member = handle.extractfile(name)
             if member is None:
