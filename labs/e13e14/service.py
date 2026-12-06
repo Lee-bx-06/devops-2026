@@ -42,7 +42,7 @@ def run(data):
     if out.exists():
         raise ValueError('Output already exists')
     profile = data.get('profile')
-    if profile not in (None, 'E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE'):
+    if profile not in (None, 'course', 'E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE'):
         raise ValueError('Unsupported project profile')
     if profile == 'E3_SINGLE_SOURCE_052':
         scan_project = scan_real
@@ -64,7 +64,8 @@ def run(data):
     if ROLE == 'draft':
         candidate = local(data['candidate'], 'data')
         result = auto_build(project, candidate, out, data.get('expected_output', default_output),
-                            timeout=float(data.get('build_timeout', 600)))
+                            timeout=float(data.get('build_timeout', 600)),
+                            image_override=data.get('draft_image_override'))
         if result['status'] != 'SUCCEEDED':
             raise ValueError('DRAFT_' + result['status'] + ': ' + str(result.get('error')))
         return {'status': 'SUCCEEDED', 'result': result, 'artifact': str(out / 'result.json')}

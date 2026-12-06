@@ -65,7 +65,8 @@ def classify_failure(text):
         return "INFRASTRUCTURE"
     return "OTHER_BUILD_ERROR"
 
-def auto_build(fixture, candidate, output, expected_output, timeout=300, verify_timeout=30):
+def auto_build(fixture, candidate, output, expected_output, timeout=300, verify_timeout=30,
+               image_override=None):
     if os.name != "posix":
         raise ValueError("Run inside the Linux service container")
     fixture, candidate, output = Path(fixture).resolve(), Path(candidate).resolve(), Path(output).resolve()
@@ -81,6 +82,14 @@ def auto_build(fixture, candidate, output, expected_output, timeout=300, verify_
         raise ValueError("Symlink fixtures are unsupported")
     text = candidate.read_text(encoding="utf-8")
     baseline = prepare_candidate((fixture / "Dockerfile.broken").read_text(encoding="utf-8"), text)
+    repaired = "\n".join(instructions(text)) + "\n"
+    if image_override:
+        override = image_override.strip()
+        if not override.upper().startswith("FROM "):
+            override = "FROM " + override
+        if not re.fullmatch(r"FROM \S+@sha256:[0-9a-f]{64}", override):
+            raise ValueError("Image override must be digest-pinned")
+        repaired = override + "\n" + "\n".join(instructions(text)[1:]) + "\n"
     output.mkdir(parents=True, exist_ok=True)
     run_id = uuid.uuid4().hex
     report = {"status": "RUNNING", "detector": "DRAFT_TEACHING_REPLAY", "trace_id": "e6-b-" + run_id,
@@ -93,7 +102,7 @@ def auto_build(fixture, candidate, output, expected_output, timeout=300, verify_
         shutil.copytree(fixture, project, ignore=shutil.ignore_patterns(".git", ".env", ".env.*", "work", "__pycache__", "Dockerfile.reference"))
         report["input_sha256"] = {p.relative_to(project).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                                   for p in sorted(project.rglob("*")) if p.is_file()}
-        for number, dockerfile in ((1, baseline), (2, text)):
+        for number, dockerfile in ((1, baseline), (2, repaired)):
             iteration = output / f"iter-{number:02d}"
             iteration.mkdir()
             path = iteration / "Dockerfile"
