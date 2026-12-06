@@ -1,0 +1,7 @@
+[
+  {
+    "target": "helper.o",
+    "dependency": "reorder_policy.h",
+    "style": "direct"
+  }
+]
