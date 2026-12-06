@@ -1,0 +1,503 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-e4a39043b5244d6bbd14322f9f580b11",
+  "trace_id": "trace-1065a22313d54956a25c7c53fa64dfb5",
+  "status": "SUCCEEDED",
+  "stages": [
+    {
+      "name": "full-check",
+      "artifact": {
+        "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/full-check.json",
+        "sha256": "9cbb790643d95436783614c6d32f71f85ec605cc2f40f451bdf672e9d20c4c6d",
+        "bytes": 2836
+      }
+    },
+    {
+      "name": "incremental-check",
+      "artifact": {
+        "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/incremental-check.json",
+        "sha256": "0142a572959f6294becc083ffd426fbf5fe66d92c720602351572b7c26b5bb09",
+        "bytes": 2749
+      }
+    }
+  ],
+  "base_commit": "0ef512bc6b3b4b4363045deb13033b2f7e28e692",
+  "target_commit": "62770bc46cf558cbbf5858bfc327ba04b7c8da42",
+  "artifacts": [
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/base-project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/base-project/Dockerfile.broken",
+      "sha256": "8ed7ba6fa396c534a6bfa68314451585a490ccd8aec4bdbecf4531d3f8c6b8e9",
+      "bytes": 97
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/base-project/Makefile",
+      "sha256": "a1eb77b4b87127b704d242abab73359fc938178212d40c3510fbbdaba17dd262",
+      "bytes": 278
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/base-project/README.md",
+      "sha256": "cfbe6887f99e3fed3b253bf274b4240ee4b78fc304f9d8ec9265a8bc933702e9",
+      "bytes": 535
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/base-project/candidate.Dockerfile",
+      "sha256": "584e5a98463d399c07a71fc8b8f3826e0369c4b773e825b3a1fb44b52b3bc521",
+      "bytes": 323
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/base-project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/base-project/helper.c",
+      "sha256": "2a6a7b21e293cb55819cd79cb480a11e9d708066bb69396af1f87271a0d98465",
+      "bytes": 106
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/base-project/helper.h",
+      "sha256": "2b74117a5fd7ad2be90ca796a12b547df43f750979b1a479efedcdfd990a07f0",
+      "bytes": 103
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/base-project/main.c",
+      "sha256": "cae01bfc55494450a94243fe8685c496968abfa719e5da9e481eb55183e5abcf",
+      "bytes": 766
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/base-project/tests.sh",
+      "sha256": "59a182fb27e5e8a1c3bfb8805c74e7ea958c7b0286fc25d8137aab6e821bc100",
+      "bytes": 363
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-cache.json",
+      "sha256": "b31aa8786d98d4a635dc2082c559340d4d0582c3cd5aac4c36f6259f944229cf",
+      "bytes": 1370
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/actual-graph.json",
+      "sha256": "d8ddec384e4a28fcb20c33fc014ec4d001993794d4b427a721415d1f7a79f511",
+      "bytes": 1689
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/build-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/clean-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/clean.log",
+      "sha256": "e25c08181a7e4ba81cfa6a54589716c1b47332bb1c0cb98dcfe47dffce54b322",
+      "bytes": 26
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/declared-graph.json",
+      "sha256": "6c8e01b191a0c9668fbaed1c91e44048cdebb5dad8a9807bdc444dc2975d961e",
+      "bytes": 1732
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/findings.json",
+      "sha256": "ed095a0074a40750f925a00df8e098bc77a6b051b70b7348892669026e13ce95",
+      "bytes": 1823
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/make-db.txt",
+      "sha256": "a1bfe6e14160442de0f2ba090c5fd666c77ace52054fe85399d8f2a87109ce60",
+      "bytes": 28568
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/processes.json",
+      "sha256": "06955edba1b49efc7f8f9b11b302576497c01d266e30792cc050fb690c7733af",
+      "bytes": 1184
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/Dockerfile.broken",
+      "sha256": "8ed7ba6fa396c534a6bfa68314451585a490ccd8aec4bdbecf4531d3f8c6b8e9",
+      "bytes": 97
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/Makefile",
+      "sha256": "a1eb77b4b87127b704d242abab73359fc938178212d40c3510fbbdaba17dd262",
+      "bytes": 278
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/README.md",
+      "sha256": "cfbe6887f99e3fed3b253bf274b4240ee4b78fc304f9d8ec9265a8bc933702e9",
+      "bytes": 535
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/app",
+      "sha256": "dcc448a4223b637f01314ebe83d05873946de21e0316ff3cbd332d638a23804b",
+      "bytes": 16272
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/candidate.Dockerfile",
+      "sha256": "584e5a98463d399c07a71fc8b8f3826e0369c4b773e825b3a1fb44b52b3bc521",
+      "bytes": 323
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/helper.c",
+      "sha256": "2a6a7b21e293cb55819cd79cb480a11e9d708066bb69396af1f87271a0d98465",
+      "bytes": 106
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/helper.h",
+      "sha256": "2b74117a5fd7ad2be90ca796a12b547df43f750979b1a479efedcdfd990a07f0",
+      "bytes": 103
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/helper.o",
+      "sha256": "beeace827b9517b1b292660d894ce16aff0c51a3ddd46cf3575265085a901c58",
+      "bytes": 1120
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/main.c",
+      "sha256": "cae01bfc55494450a94243fe8685c496968abfa719e5da9e481eb55183e5abcf",
+      "bytes": 766
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/main.o",
+      "sha256": "3c13bb71b9f5f5c483fbf0b5267b8cc21b7158b3ae9ec33f6448d5f5268e7b47",
+      "bytes": 2128
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/project/tests.sh",
+      "sha256": "59a182fb27e5e8a1c3bfb8805c74e7ea958c7b0286fc25d8137aab6e821bc100",
+      "bytes": 363
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/trace/t.22",
+      "sha256": "9a524a9785864796000eac42883ad8480fa8a49ae02db79cf80824461da79f48",
+      "bytes": 7980
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/trace/t.23",
+      "sha256": "17ef9b5ad41cf0b89ff4be3974676486ada1ba1006257a7161d6dc123a594c44",
+      "bytes": 10602
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/trace/t.24",
+      "sha256": "1c7953e67aed78c102c2fe32fc55dc476bd69f4d4336b5dc92b1d22b67c94a3c",
+      "bytes": 132462
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/trace/t.25",
+      "sha256": "0a7458722d47681e487579769ebf3ccbe73372ac3a7a8f6c30499dd78e435eac",
+      "bytes": 2369
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/trace/t.26",
+      "sha256": "b4682d005a89dd0cb161eb6781c19f8fdb618f1f0cb438783ed229bc6a8fc4a1",
+      "bytes": 10609
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/trace/t.27",
+      "sha256": "05db6012a09614f40bde1fba8f45b0706c8d0222cfd86108ca175f1f5449835f",
+      "bytes": 9449
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/trace/t.28",
+      "sha256": "703331b9db1b76d6bdec58ecaa8507d9b06472454cd7d0c4e3387d3dd59fd2f0",
+      "bytes": 2390
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/trace/t.29",
+      "sha256": "2408a7405f08eca43e5c9620bcc54bf0130396fff2b6ee5eae94eebf21633a80",
+      "bytes": 12943
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/trace/t.30",
+      "sha256": "699d2fcc9b521ba0e832ceade6699ed86af02ff207dec9836956d137c1bb8ef3",
+      "bytes": 11955
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/baseline-full/trace/t.31",
+      "sha256": "addb954ee5da8f24772f80666d2e07b82543a2da516bb24a9b30b5facf9cd1ec",
+      "bytes": 16454
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/full-check.json",
+      "sha256": "9cbb790643d95436783614c6d32f71f85ec605cc2f40f451bdf672e9d20c4c6d",
+      "bytes": 2836
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/incremental-check.json",
+      "sha256": "0142a572959f6294becc083ffd426fbf5fe66d92c720602351572b7c26b5bb09",
+      "bytes": 2749
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/incremental-report.json",
+      "sha256": "d1527e3582bbf45aeb0b2645da865101fffd9ce1c03568cf737f53dd8dafc237",
+      "bytes": 1872
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/logs/base-project-checkout.log",
+      "sha256": "5737aa2a26f02b38443ba687da9b352c93e32bfbe07f310aa9d844c0dc45e999",
+      "bytes": 66
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/logs/base-project-clone.log",
+      "sha256": "9f7c63a60289139098a686cd72413195985dd56a8e596b54be2e684537eb6399",
+      "bytes": 66
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/logs/base-project-resolve.log",
+      "sha256": "b6f3134cc1a53bb31b3e11ea24539103a153ea035b06bdcb2107e88cdc9a5769",
+      "bytes": 41
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/logs/target-project-checkout.log",
+      "sha256": "81b42f9e1ee511a1ce18723906dd549f2231b9a2b62a598eba42dbe05cca51e3",
+      "bytes": 77
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/logs/target-project-clone.log",
+      "sha256": "d62f83a95ac1fd9cdb7f50751fa19adb4ef842781785449bbe5b50e5755ee98d",
+      "bytes": 68
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/logs/target-project-resolve.log",
+      "sha256": "db0e8a5aebf9d73bd8e8e9d907dff5a45f1c5ac4082d0e5d7cff27b0fc83372c",
+      "bytes": 41
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/request.json",
+      "sha256": "7df6759aff30eb83fa89769d5815a3f191f966036153aefff938f94d31ce0865",
+      "bytes": 257
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/actual-graph.json",
+      "sha256": "2c9b192176c23572301b6181d56c790c3ba0a54aa2c561398789cd414bd2df12",
+      "bytes": 1941
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/build-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/clean-stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/clean.log",
+      "sha256": "e25c08181a7e4ba81cfa6a54589716c1b47332bb1c0cb98dcfe47dffce54b322",
+      "bytes": 26
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/declared-graph.json",
+      "sha256": "6c8e01b191a0c9668fbaed1c91e44048cdebb5dad8a9807bdc444dc2975d961e",
+      "bytes": 1732
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/findings.json",
+      "sha256": "061da1812d0d5a88e3004cd4839d316780fa4639296c2b6c22f24f5cb61c1f88",
+      "bytes": 2456
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/make-db.txt",
+      "sha256": "a62002b137de1f6becda5826df415455f3206c4d72ae0a9e744e895b1b59ff28",
+      "bytes": 28566
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/processes.json",
+      "sha256": "8b55adf6898d4481d26c4d3c9106d3d23f40c56769d6067cbdd52c0512b068e6",
+      "bytes": 1184
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/Dockerfile.broken",
+      "sha256": "8ed7ba6fa396c534a6bfa68314451585a490ccd8aec4bdbecf4531d3f8c6b8e9",
+      "bytes": 97
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/Makefile",
+      "sha256": "a1eb77b4b87127b704d242abab73359fc938178212d40c3510fbbdaba17dd262",
+      "bytes": 278
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/README.md",
+      "sha256": "4662204b134de2eb62efce69253c8cd405b8e7e6ee0a5401a2735bbe5f8b7efb",
+      "bytes": 666
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/app",
+      "sha256": "c062c62b3462e2d4bd4d8c13b08d29f18425c1e0a7caf306eb3f94c33fa0a1ec",
+      "bytes": 16272
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/candidate.Dockerfile",
+      "sha256": "584e5a98463d399c07a71fc8b8f3826e0369c4b773e825b3a1fb44b52b3bc521",
+      "bytes": 323
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/helper.c",
+      "sha256": "db8d342867053be07fa6cbc4878dffcb16a78dac6c57265ab3b20d91bdc24cae",
+      "bytes": 231
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/helper.h",
+      "sha256": "2b74117a5fd7ad2be90ca796a12b547df43f750979b1a479efedcdfd990a07f0",
+      "bytes": 103
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/helper.o",
+      "sha256": "fee5d3abdc896c45624a269c2bc6da224e0a3731ca02ca8f1f1e50f00bba7c6f",
+      "bytes": 1136
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/main.c",
+      "sha256": "cae01bfc55494450a94243fe8685c496968abfa719e5da9e481eb55183e5abcf",
+      "bytes": 766
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/main.o",
+      "sha256": "3c13bb71b9f5f5c483fbf0b5267b8cc21b7158b3ae9ec33f6448d5f5268e7b47",
+      "bytes": 2128
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/reorder_policy.h",
+      "sha256": "2e48edae31142b634f2f0ec7e016bc2802eda0d16e55448dbb8882da44fb3949",
+      "bytes": 153
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/project/tests.sh",
+      "sha256": "0048cc40e5a7e2a06d246fbe7038710ba65699c43e82e1d35d9811251951e3f7",
+      "bytes": 402
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/trace/t.49",
+      "sha256": "bcb2b96d1f5460eecb8dea1a5491b0338312cac0f05e7986bdd00bd48451a9f8",
+      "bytes": 7976
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/trace/t.50",
+      "sha256": "59a66f097ebd63a3faf5feb59f79a6dcd75630ecff8fccd472f722284cf01fb4",
+      "bytes": 10594
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/trace/t.51",
+      "sha256": "4cf3d1cb3915d837cbbaa2a1fbd3d7fcb987876c0c1a936583448daebeeafab1",
+      "bytes": 132457
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/trace/t.52",
+      "sha256": "da5ef2af249bd909275d2da5da1ec5c9c8efff55ee5741543fcd1c7cb5786768",
+      "bytes": 2374
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/trace/t.53",
+      "sha256": "9394820adba7ac22b833d2fc33c61eeeb5e48135bc18d667ed76d240a9e4a716",
+      "bytes": 10601
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/trace/t.54",
+      "sha256": "8411e69ae02a4ece2127cd22858f15289025863235fcbcdb147c3c886e6c1a71",
+      "bytes": 9503
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/trace/t.55",
+      "sha256": "1f6b7c5eaf57347a18f775e27100650f399099025e91ba64abcb9b952349680b",
+      "bytes": 2390
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/trace/t.56",
+      "sha256": "7e884303e920f42ceb464a19bd14c449d040edc7b1422ce83e2160245fbbe7a2",
+      "bytes": 12927
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/trace/t.57",
+      "sha256": "a372c5a35df2ea6f628b8fdfcd0e444b2f494a3487771f91c1c588f01ec2ed7e",
+      "bytes": 11982
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-full/trace/t.58",
+      "sha256": "84e547cb9251f7d693658e7937dd6abb818c940ebfa75c8c2280c6c03bedf209",
+      "bytes": 16422
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-project/Dockerfile.broken",
+      "sha256": "8ed7ba6fa396c534a6bfa68314451585a490ccd8aec4bdbecf4531d3f8c6b8e9",
+      "bytes": 97
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-project/Makefile",
+      "sha256": "a1eb77b4b87127b704d242abab73359fc938178212d40c3510fbbdaba17dd262",
+      "bytes": 278
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-project/README.md",
+      "sha256": "4662204b134de2eb62efce69253c8cd405b8e7e6ee0a5401a2735bbe5f8b7efb",
+      "bytes": 666
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-project/candidate.Dockerfile",
+      "sha256": "584e5a98463d399c07a71fc8b8f3826e0369c4b773e825b3a1fb44b52b3bc521",
+      "bytes": 323
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-project/helper.c",
+      "sha256": "db8d342867053be07fa6cbc4878dffcb16a78dac6c57265ab3b20d91bdc24cae",
+      "bytes": 231
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-project/helper.h",
+      "sha256": "2b74117a5fd7ad2be90ca796a12b547df43f750979b1a479efedcdfd990a07f0",
+      "bytes": 103
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-project/main.c",
+      "sha256": "cae01bfc55494450a94243fe8685c496968abfa719e5da9e481eb55183e5abcf",
+      "bytes": 766
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-project/reorder_policy.h",
+      "sha256": "2e48edae31142b634f2f0ec7e016bc2802eda0d16e55448dbb8882da44fb3949",
+      "bytes": 153
+    },
+    {
+      "uri": "artifact://job-e4a39043b5244d6bbd14322f9f580b11/target-project/tests.sh",
+      "sha256": "0048cc40e5a7e2a06d246fbe7038710ba65699c43e82e1d35d9811251951e3f7",
+      "bytes": 402
+    }
+  ]
+}

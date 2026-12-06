@@ -1,0 +1,57 @@
+{
+  "status": "SUCCEEDED",
+  "detector": "BUILDCHECKER_TEACHING",
+  "detector_version": "0.2.0-teaching",
+  "trace_id": "e6-9942ecec72f64b32b252fe71b781b86c",
+  "findings": [],
+  "scope": "Single Make process; one final output per recipe job; successful read-open observations",
+  "build_command": [
+    "make",
+    "app"
+  ],
+  "clean_command": [
+    "make",
+    "clean"
+  ],
+  "input_sha256": {
+    ".gitignore": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+    "Dockerfile.broken": "8ed7ba6fa396c534a6bfa68314451585a490ccd8aec4bdbecf4531d3f8c6b8e9",
+    "Makefile": "304cd280ad9ca04826785d3772fb10a59d0567ba269391aa3dbe1988e0397332",
+    "README.md": "4662204b134de2eb62efce69253c8cd405b8e7e6ee0a5401a2735bbe5f8b7efb",
+    "candidate.Dockerfile": "584e5a98463d399c07a71fc8b8f3826e0369c4b773e825b3a1fb44b52b3bc521",
+    "config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+    "helper.c": "db8d342867053be07fa6cbc4878dffcb16a78dac6c57265ab3b20d91bdc24cae",
+    "helper.h": "2b74117a5fd7ad2be90ca796a12b547df43f750979b1a479efedcdfd990a07f0",
+    "main.c": "cae01bfc55494450a94243fe8685c496968abfa719e5da9e481eb55183e5abcf",
+    "reorder_policy.h": "2e48edae31142b634f2f0ec7e016bc2802eda0d16e55448dbb8882da44fb3949",
+    "tests.sh": "0048cc40e5a7e2a06d246fbe7038710ba65699c43e82e1d35d9811251951e3f7"
+  },
+  "clean_exit_code": 0,
+  "trace_command": [
+    "strace",
+    "-ff",
+    "-s",
+    "4096",
+    "-o",
+    "/course/work/e13-a09-c1-b-01-02/final-full/trace/t",
+    "-e",
+    "trace=%file,%process",
+    "make",
+    "-p",
+    "app"
+  ],
+  "build_exit_code": 0,
+  "observed_targets": [
+    "app",
+    "helper.o",
+    "main.o"
+  ],
+  "artifacts": {
+    "actual_graph": "actual-graph.json",
+    "declared_graph": "declared-graph.json",
+    "processes": "processes.json",
+    "make_database": "make-db.txt",
+    "trace_directory": "trace"
+  },
+  "elapsed_ms": 287
+}
