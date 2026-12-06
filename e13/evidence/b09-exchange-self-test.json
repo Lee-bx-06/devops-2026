@@ -1,0 +1,22 @@
+{
+  "status": "SUCCEEDED",
+  "job_id": "job-638f8d19f5c24d75a1afc45ada227d8a",
+  "trace_id": "trace-94256f44558f4be28330ebd5ba45e7fa",
+  "base_commit": "c1df3fe91dbde25cc466a73278b7c8490151a473",
+  "target_commit": "fd712bafa8403f6073bed6297b4bf999b0b3de98",
+  "profile": "course",
+  "expected_output": "12",
+  "stages": [
+    "draft",
+    "full-check",
+    "incremental-check",
+    "repair",
+    "recheck"
+  ],
+  "incremental_report_sha256": "a2495f45134092dea85e276c2c389fcdc192134439c1ed072429ca8889061319",
+  "candidate_image_id": "sha256:6ed99b83eefb261bb7258ef7d8adb4cf05d0408067a5b3a40032b04336775c4c",
+  "candidate_dockerfile_sha256": "ca6004916334f40e667ffc1dbba51f0122ef89f0b875c93d24c4836956e91902",
+  "project_bundle_sha256": "2e2eaa999abcf93d8dcb72bf4b37d2a7becc98331aef7e5412bf43e654d2e2ac",
+  "repair_accepted": true,
+  "recheck_missing": 0
+}
