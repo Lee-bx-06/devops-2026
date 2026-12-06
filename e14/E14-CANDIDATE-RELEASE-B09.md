@@ -5,8 +5,10 @@
 | 小组 / 角色 | B09 / B1 |
 | 姓名 / 学号 | 李秉轩 / 241250052 |
 | 验证分支 | `student/241250052/e13-e14` |
-| Draft PR | https://github.com/Lee-bx-06/devops-2026/pull/71 |
-| CI 成功运行 | https://github.com/Lee-bx-06/devops-2026/actions/runs/47639274283 |
+| 已合并 PR | https://github.com/Lee-bx-06/devops-2026/pull/71 |
+| 组内 B2 PR | https://github.com/Lee-bx-06/devops-2026/pull/66 |
+| 最终主线提交 | `f09958ffcfe5adf5c52b819eb037e4c18eb69a71` |
+| 最终主线 CI | https://github.com/Lee-bx-06/devops-2026/actions/runs/47646660983 |
 | B09 项目 target | `1829fa2593ab209f53beecc0f781f1b5e0ab5a9f` |
 | 镜像 | `course-e11e12:241250052` |
 | 镜像 ID/digest | `sha256:5857e154e47fcc619412e36e15161ed589f040bbc838f5c3c50ba5b6850c1b99` |
@@ -41,7 +43,7 @@
 
 ## 已知问题与回退
 
-当前阻断来自 E13 双向验收和隐藏测试未完成，而不是本轮 E14 五阶段或远端 CI 失败；Draft PR #71 的两个 CI 作业均已成功。已知兼容范围仍是双 C 源或 `E3_SINGLE_SOURCE_052` 单源 C/Make；其他 Makefile 结构应返回不支持。回退时只执行 `docker compose -f labs/e13e14/compose.yaml -p e14-241250052 down`，保留 `work/` 证据；不要删除共享镜像或其他组容器。
+当前阻断来自 E13 双向验收、B3 材料和隐藏测试未完成，而不是本轮 E14 五阶段或远端 CI 失败；PR #71 与 B2 PR #66 均已合并，最终主线 CI 两个作业成功。已知兼容范围是双 C 源、`E3_SINGLE_SOURCE_052` 和 B2 的 `E3_SINGLE_SOURCE`；其他 Makefile 结构应返回不支持。回退时只执行 `docker compose -f labs/e13e14/compose.yaml -p e14-241250052 down`，保留 `work/` 证据；不要删除共享镜像或其他组容器。
 
 复现入口：
 
