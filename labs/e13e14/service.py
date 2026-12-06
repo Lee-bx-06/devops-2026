@@ -13,6 +13,7 @@ sys.path[:0] = ['/course/labs/e8e10', '/course/labs/e11e12',
 from lab import scan, patch, validate
 from draft.autobuild import auto_build
 from buildchecker.fullcheck import full_check
+from real_adapter_241250052 import scan_real, validate_real
 
 ROOT = Path('/course').resolve()
 ROLE = os.environ['E14_ROLE']
@@ -38,24 +39,31 @@ def save(path, data):
 def run(data):
     project = local(data['project'])
     out = local(data['out'])
+    if out.exists():
+        raise ValueError('Output already exists')
     profile = data.get('profile')
-    if profile not in (None, 'E3_SINGLE_SOURCE'):
+    if profile not in (None, 'E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE'):
         raise ValueError('Unsupported project profile')
-    if profile == 'E3_SINGLE_SOURCE':
-        from b2_real import scan_real, validate_real
+    if profile == 'E3_SINGLE_SOURCE_052':
         scan_project = scan_real
         validate_patch = lambda patchfile, folder: validate_real(
+            project, patchfile, folder, data.get('expected_output', '12'))
+        targets = ('main.o',)
+        default_output = '12'
+    elif profile == 'E3_SINGLE_SOURCE':
+        from b2_real import scan_real as scan_project, validate_real as validate_b2
+        validate_patch = lambda patchfile, folder: validate_b2(
             project, patchfile, folder, data.get('expected_output', '13'))
         targets = ('main.o',)
+        default_output = '13'
     else:
         scan_project = scan
         validate_patch = lambda patchfile, folder: validate(project, patchfile, folder)
         targets = ('main.o', 'helper.o')
-    if out.exists():
-        raise ValueError('Output already exists')
+        default_output = '1'
     if ROLE == 'draft':
         candidate = local(data['candidate'], 'data')
-        result = auto_build(project, candidate, out, data.get('expected_output', '1'),
+        result = auto_build(project, candidate, out, data.get('expected_output', default_output),
                             timeout=float(data.get('build_timeout', 600)))
         if result['status'] != 'SUCCEEDED':
             raise ValueError('DRAFT_' + result['status'] + ': ' + str(result.get('error')))

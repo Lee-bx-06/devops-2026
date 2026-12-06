@@ -1,0 +1,6 @@
+workflow=E13-E14 integration gate
+run_id=47639274283
+head_sha=660c87c47e4543905b51b5d643ea82cc17b169f7
+contracts=success
+four-services=success
+url=https://github.com/Lee-bx-06/devops-2026/actions/runs/47639274283

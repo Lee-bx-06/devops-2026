@@ -1,4 +1,5 @@
 import copy
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -46,6 +47,22 @@ class Contracts(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             store=server.Store(Path(d)/'jobs')
             with self.assertRaises(ValueError):store.submit({'mode':'e11-a','repo':str(Path(d)),'base':'a','target':'b'},'k')
+            store.pool.shutdown()
+    def test_restart_marks_unfinished_but_keeps_completed(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/'jobs'
+            unfinished={'schema_version':'e11e12-1','job_id':'job-running','status':'RUNNING',
+                        'idempotency_key':'running','request_hash':'a'*64}
+            completed={'schema_version':'e11e12-1','job_id':'job-complete','status':'SUCCEEDED',
+                       'idempotency_key':'complete','request_hash':'b'*64,'trace_id':'trace-1'}
+            for state in (unfinished,completed):
+                p=root/state['job_id']/'state.json';p.parent.mkdir(parents=True);p.write_text(json.dumps(state))
+            store=server.Store(root)
+            failed=store.jobs['job-running']
+            self.assertEqual(failed['status'],'FAILED')
+            self.assertEqual(failed['error']['code'],'SERVER_RESTARTED')
+            self.assertEqual(store.jobs['job-complete']['status'],'SUCCEEDED')
+            self.assertEqual(store.jobs['job-complete']['trace_id'],'trace-1')
             store.pool.shutdown()
 
 if __name__=='__main__':unittest.main()

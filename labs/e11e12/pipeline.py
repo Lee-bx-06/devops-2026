@@ -49,16 +49,18 @@ def command(argv, cwd, log):
         raise Failure('COMMAND_FAILED', f'{argv[0]} failed; see {log.name}')
     return p.stdout.strip()
 
-def snapshot(repo, revision, dest, logs, profile=None):
+def snapshot(repo, revision, dest, logs, profile=None, subdir=''):
     sha = command(['git','rev-parse','--verify',revision+'^{commit}'], repo, logs/(dest.name+'-resolve.log'))
     command(['git','clone','--no-hardlinks','--no-checkout',str(repo),str(dest)], repo, logs/(dest.name+'-clone.log'))
     command(['git','checkout','--detach',sha], dest, logs/(dest.name+'-checkout.log'))
-    # E8-E10 profile; fail early instead of silently ignoring other targets.
-    names = {p.name for p in dest.glob('*.c')}
-    required = {'main.c'} if profile == 'E3_SINGLE_SOURCE' else {'main.c','helper.c'}
-    if names != required or not (dest/'config.h').is_file():
-        raise Failure('UNSUPPORTED_PROJECT', f'Expected {sorted(required)}, config.h and explicit Make rules')
-    return sha
+    # 项目可能位于仓库子目录（适配器显式传 subdir，未传则沿用仓库根）。
+    project = dest/subdir if subdir else dest
+    # profile 决定必需的源文件集合；E8-E10 为双源，E3 单源 profile 只有 main.c。
+    names = {p.name for p in project.glob('*.c')}
+    required = {'main.c'} if profile in ('E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE') else {'main.c','helper.c'}
+    if names != required or not (project/'config.h').is_file() or not (project/'Makefile').is_file():
+        raise Failure('UNSUPPORTED_PROJECT', f'Expected {sorted(required)} + config.h + Makefile')
+    return sha, project
 
 def full(project, folder):
     from buildchecker.fullcheck import full_check
@@ -67,7 +69,7 @@ def full(project, folder):
         raise Failure('FULL_CHECK_FAILED', str(report.get('error', report.get('error_code'))))
     return report
 
-def normalized(findings, targets=('main.o','helper.o')):
+def normalized(findings, targets):
     return sorted((f['type'],f['target'],f['dependency']) for f in findings if f['target'] in targets)
 
 def execute(request, out, job_id=None):
@@ -90,24 +92,35 @@ def execute(request, out, job_id=None):
         if mode not in ('e11-a','e11-b','e12'):
             raise Failure('INVALID_REQUEST','Unknown mode')
         profile=request.get('profile')
-        if profile not in (None, 'E3_SINGLE_SOURCE'):
+        if profile not in (None,'E3_SINGLE_SOURCE_052','E3_SINGLE_SOURCE'):
             raise Failure('INVALID_REQUEST','Unsupported project profile')
-        if profile == 'E3_SINGLE_SOURCE':
-            from b2_real import scan_real, validate_real
-            scan_project = scan_real
-            validate_patch = lambda p, patchfile, folder: validate_real(
-                p, patchfile, folder, request.get('expected_output', '12'))
-            targets = ('main.o',)
+        if profile == 'E3_SINGLE_SOURCE_052':
+            from real_adapter_241250052 import scan_real,validate_real
+            scan_project=scan_real
+            validate_patch=lambda project,patchfile,evidence:validate_real(
+                project,patchfile,evidence,request.get('expected_output','12'))
+            targets=('main.o',)
+        elif profile == 'E3_SINGLE_SOURCE':
+            from b2_real import scan_real,validate_real
+            scan_project=scan_real
+            validate_patch=lambda project,patchfile,evidence:validate_real(
+                project,patchfile,evidence,request.get('expected_output','13'))
+            targets=('main.o',)
         else:
-            scan_project = scan
-            validate_patch = validate
-            targets = ('main.o','helper.o')
+            scan_project=scan
+            validate_patch=validate
+            targets=('main.o','helper.o')
         repo=Path(request['repo']).resolve()
         if not repo.is_dir():
             raise Failure('INVALID_REQUEST','Repository missing')
-        base=out/'base-project'; target=out/'target-project'
-        base_sha=snapshot(repo,request['base'],base,out/'logs',profile)
-        target_sha=snapshot(repo,request['target'],target,out/'logs',profile)
+        sub = request.get('subdir','')
+        base_sub = sub.get('base','') if isinstance(sub,dict) else sub
+        target_sub = sub.get('target','') if isinstance(sub,dict) else sub
+        profile = request.get('profile')
+        base_sha, base = snapshot(repo, request['base'], out/'base-project', out/'logs',
+                                  profile=profile, subdir=base_sub)
+        target_sha, target = snapshot(repo, request['target'], out/'target-project', out/'logs',
+                                      profile=profile, subdir=target_sub)
         result.update(base_commit=base_sha,target_commit=target_sha)
         if mode in ('e11-b','e12'):
             from draft.autobuild import auto_build
@@ -120,6 +133,7 @@ def execute(request, out, job_id=None):
             base_full=full(base,out/'baseline-full')
             old=scan_project(base)
             edges=json.loads((out/'baseline-full/actual-graph.json').read_text())
+            targets=list(old['declared'])
             projected={t:sorted({e['dependency'] for e in edges if e['target']==t}) for t in targets}
             if projected != old['actual']:
                 raise Failure('GRAPH_MISMATCH','BuildChecker baseline differs from GCC observations')
@@ -136,9 +150,11 @@ def execute(request, out, job_id=None):
         else:
             # E11-B still consumes a fixed MD input, separately from A's live output.
             fixed=Path(request['fixed_report'])
-            expected_sha=request.get('fixed_report_sha256')
-            envelope=(load_artifact(fixed,expected_sha) if expected_sha is not None
-                      else json.loads(fixed.read_text(encoding='utf-8')))
+            expected_fixed_sha256=request.get('fixed_report_sha256')
+            if expected_fixed_sha256:
+                envelope=load_artifact(fixed,expected_fixed_sha256)
+            else:
+                envelope=json.loads(fixed.read_text(encoding='utf-8'))
             check_envelope(envelope,target_sha,'fixed-md')
             current=envelope['data']
             if current.get('commit') != target_sha:
@@ -157,7 +173,12 @@ def execute(request, out, job_id=None):
             patchfile=out/'candidate.patch';patchfile.write_text(diff,encoding='utf-8')
             save(out/'repair-plan.json',edits)
             stage('repair',target_sha,{'edits':edits,'input_report':artifact(out/(md_envelope['kind']+'.json'),out,job_id)},[patchfile,out/'repair-plan.json'])
-            verdict=validate_patch(target,patchfile,out/'validation')
+            if profile in ('E3_SINGLE_SOURCE_052','E3_SINGLE_SOURCE'):
+                verdict=validate_patch(target,patchfile,out/'validation')
+            else:
+                verdict=validate(target,patchfile,out/'validation',
+                                 expected_output=request.get('expected_output','1'),
+                                 probe=request.get('probe'))
             if not verdict['accepted']:
                 raise Failure('REPAIR_REJECTED',str(verdict))
             final=full(target,out/'final-full')

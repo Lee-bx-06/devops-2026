@@ -53,8 +53,10 @@ def snapshot(repo, revision, target, logs, profile=None):
     command(['git', 'clone', '--no-hardlinks', '--no-checkout', str(repo), str(target)], repo,
             logs / (target.name + '-clone.log'))
     command(['git', 'checkout', '--detach', head], target, logs / (target.name + '-checkout.log'))
-    required = {'main.c'} if profile == 'E3_SINGLE_SOURCE' else {'main.c', 'helper.c'}
-    if {p.name for p in target.glob('*.c')} != required or not (target / 'config.h').is_file():
+    names = {p.name for p in target.glob('*.c')}
+    single_source = profile in ('E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE')
+    required = {'main.c'} if single_source else {'main.c', 'helper.c'}
+    if names != required or not (target / 'config.h').is_file():
         raise ValueError('Unsupported teaching project profile')
     return head
 
@@ -84,7 +86,7 @@ def execute(request, out):
     repo = host_path(request['repo'])
     candidate = host_path(request['candidate'])
     profile = request.get('profile')
-    if profile not in (None, 'E3_SINGLE_SOURCE'):
+    if profile not in (None, 'E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE'):
         raise ValueError('Unsupported project profile')
     if not repo.resolve().is_relative_to((ROOT / 'data').resolve()) or not candidate.resolve().is_relative_to((ROOT / 'data').resolve()):
         raise ValueError('Input project and candidate must be in data/')
@@ -134,7 +136,7 @@ def execute(request, out):
                                         report=increment['report'], report_sha256=increment['sha256'],
                                         target_commit=target_sha,
                                         expected_output=request.get('expected_output', '1')),
-                      out / 'repair-response.json')
+                     out / 'repair-response.json')
         stage('repair', target_sha, repair)
 
         final = call('buildchecker', payload(target, out / 'final-full'), out / 'recheck-response.json')
