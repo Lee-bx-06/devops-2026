@@ -7,13 +7,14 @@
 | 验证分支 | `student/241250052/e13-e14` |
 | 已合并 PR | https://github.com/Lee-bx-06/devops-2026/pull/71 |
 | 组内 B2 PR | https://github.com/Lee-bx-06/devops-2026/pull/66 |
-| 最终主线提交 | `f09958ffcfe5adf5c52b819eb037e4c18eb69a71` |
-| 最终主线 CI | https://github.com/Lee-bx-06/devops-2026/actions/runs/47646660983 |
+| 组内 B3 PR | https://github.com/Lee-bx-06/devops-2026/pull/76 |
+| 发布前主线提交 | `caf6fb9103df3c39c98f2f1593d77632227a9828` |
+| 发布前主线 CI | https://github.com/Lee-bx-06/devops-2026/actions/runs/47654124135 |
 | B09 项目 target | `1829fa2593ab209f53beecc0f781f1b5e0ab5a9f` |
 | 镜像 | `course-e11e12:241250052` |
 | 镜像 ID/digest | `sha256:5857e154e47fcc619412e36e15161ed589f040bbc838f5c3c50ba5b6850c1b99` |
 | Compose 项目 | `e14-241250052` |
-| 状态 | **候选待发布** |
+| 状态 | **E13 已通过，等待最终 Release 提交验证** |
 
 ## 五阶段结果
 
@@ -37,13 +38,13 @@
 - [x] B09 固定样例与真实项目分别运行，结果明确区分。
 - [x] 五阶段、产物 SHA、失败超时和恢复证据齐全。
 - [x] Compose、四角色健康检查、角色日志、trace 与 Secret 扫描齐全。
-- [ ] A/B 两轨道的已合并完整 SHA、A09 真实项目复现和教师发放的三个未知项目。A09 复测与 H1–H3 已由 B3 241250068 完成（`e13/evidence/a09-receipt-241250068.json`、`e13/evidence/h-projects-241250068.json`），待 B3 分支合并后在本行补最终合并 SHA。
+- [x] A/B 两轨道的已合并完整 SHA、A09 双向复测和教师发放的三个未知项目。A09 返回 B09 项目 C1–C8 8/8，H1–H3 三项均通过。
 - [x] 目标提交上的远端 CI 绿色记录。
-- [ ] `v0.9-rc` 标签和 Release 权限及最终验收判定（由 241250068 在合并提交上创建并推送标签后勾选）。
+- [ ] `v0.9-rc` 标签和 Release；必须在本文档合并后的绿色提交上创建。
 
 ## 已知问题与回退
 
-当前阻断已从 E13 双向验收/隐藏测试转为"分支待合并 + 标签待创建"：A09 回执与教师发放的 H1–H3 已由 B3 241250068 完成，E13 门禁改为通过（待合并复核）。E14 五阶段、故障恢复与远端 CI 均已成功。已知兼容范围是双 C 源、`E3_SINGLE_SOURCE_052` 和 B2 的 `E3_SINGLE_SOURCE`；其他 Makefile 结构应返回不支持。回退时只执行 `docker compose -f labs/e13e14/compose.yaml -p e14-241250052 down`，保留 `work/` 证据；不要删除共享镜像或其他组容器。
+当前 E13 双向验收、A09 返回回执和 H1–H3 未知场景均已完成；E14 五阶段、故障恢复与远端 CI 均已成功。剩余动作只是在一个最终绿色提交上创建 `v0.9-rc` 并核对 Release Notes 与镜像清单。已知兼容范围是双 C 源、`E3_SINGLE_SOURCE_052` 和 B2 的 `E3_SINGLE_SOURCE`；其他 Makefile 结构应返回不支持。回退时只执行 `docker compose -f labs/e13e14/compose.yaml -p e14-241250052 down`，保留 `work/` 证据；不要删除共享镜像或其他组容器。
 
 复现入口：
 
@@ -56,4 +57,4 @@ python3 labs/e13e14/orchestrate.py \
 docker compose -f labs/e13e14/compose.yaml -p e14-241250052 down
 ```
 
-最终决定：**候选待发布，不创建 `v0.9-rc`**。待 A09 材料和教师隐藏测试到位后，在最终合并 SHA 上重跑本表并完成 Release。
+最终决定：**E13 门禁通过，E14 进入 `v0.9-rc` 发布；标签必须指向本记录合并后的视觉最终绿色提交。**
