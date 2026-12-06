@@ -1,0 +1,12 @@
+{
+  "mode": "e11-b",
+  "profile": "E3_SINGLE_SOURCE_052",
+  "repo": "/course/data/e3-real-241250052/repo",
+  "base": "dddee0297412d1a7e0c3eadadca6e947b515fabb",
+  "target": "1829fa2593ab209f53beecc0f781f1b5e0ab5a9f",
+  "candidate": "/course/data/e3-real-241250052/candidate.Dockerfile",
+  "fixed_report": "/course/data/e13-live-report-from-A/fixed-md-tampered.json",
+  "expected_output": "12",
+  "build_timeout": 600,
+  "fixed_report_sha256": "da30326fe7692040ca1ee9d8a4871d230549da990df1b4f49ba59557eef49251"
+}

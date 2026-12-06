@@ -1,0 +1,9 @@
+diff --git a/main.c b/main.c
+index 7864a84..bb9b393 100644
+--- a/main.c
++++ b/main.c
+@@ -9,3 +9,3 @@
+ int main(void) {
+-    printf("%d\n", BASE + FEATURE + MODE);
++    printf("%d\n", BASE + FEATURE + MODE + 1);
+     return 0;

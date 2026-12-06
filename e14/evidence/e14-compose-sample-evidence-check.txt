@@ -1,0 +1,3 @@
+E14_COMPOSE_SAMPLE=PASS artifacts=162
+job_id=job-74bf057180bc4a718c1f09d2a165c636
+trace_id=trace-49d50e89b3f54691a0686b9771bf33cb

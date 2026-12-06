@@ -1,0 +1,49 @@
+{
+  "schema_version": "e11e12-1",
+  "kind": "fixed-md",
+  "status": "SUCCEEDED",
+  "commit": "1829fa2593ab209f53beecc0f781f1b5e0ab5a9f",
+  "data": {
+    "schema_version": "e8e10-1",
+    "profile": "E3_SINGLE_SOURCE_052",
+    "commit": "1829fa2593ab209f53beecc0f781f1b5e0ab5a9f",
+    "actual": {
+      "main.o": [
+        "config.h",
+        "feature.h",
+        "main.c"
+      ]
+    },
+    "declared": {
+      "main.o": [
+        "config.h",
+        "main.c"
+      ]
+    },
+    "findings": [
+      {
+        "type": "MISSING",
+        "target": "main.o",
+        "dependency": "feature.h"
+      }
+    ],
+    "added": [
+      [
+        "MISSING",
+        "main.o",
+        "feature.h"
+      ]
+    ],
+    "resolved": [],
+    "refreshed": [
+      "main.o"
+    ],
+    "reused": []
+  },
+  "source_report": {
+    "job_id": "job-cabbb6fd9355484a8fd438ee186c1fb2",
+    "trace_id": "trace-cbb56ccd2dfe465e8b519549fa615bbc",
+    "uri": "artifact://job-cabbb6fd9355484a8fd438ee186c1fb2/incremental-check.json",
+    "sha256": "a66a695bc539296f539b5c07167453ade8ecb8ca60c450730c953be9608538a8"
+  }
+}
