@@ -1,5 +1,6 @@
 import json, tempfile, unittest
 from pathlib import Path
+from unittest.mock import patch as mock_patch
 from lab import fixture,scan,patch,commit
 
 class ProfileTests(unittest.TestCase):
@@ -14,6 +15,14 @@ class ProfileTests(unittest.TestCase):
 
     def test_unchanged_reuses_both_targets(self):
         r=scan(self.p,scan(self.p));self.assertEqual(r['reused'],['main.o','helper.o']);self.assertEqual(r['refreshed'],[])
+
+    def test_compiler_version_is_cached_per_project(self):
+        from lab import compiler_version
+        compiler_version.cache_clear();self.addCleanup(compiler_version.cache_clear)
+        with mock_patch('lab.run',return_value='gcc test version\n') as command:
+            self.assertEqual(compiler_version(self.p),'gcc test version')
+            self.assertEqual(compiler_version(self.p),'gcc test version')
+        command.assert_called_once_with(['gcc','--version'],self.p)
 
     def test_include_added_invalidates_cache(self):
         old=scan(self.p)
