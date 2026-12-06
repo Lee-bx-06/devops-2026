@@ -104,7 +104,7 @@ def execute(request, out, job_id=None):
             from b2_real import scan_real,validate_real
             scan_project=scan_real
             validate_patch=lambda project,patchfile,evidence:validate_real(
-                project,patchfile,evidence,request.get('expected_output','12'))
+                project,patchfile,evidence,request.get('expected_output','13'))
             targets=('main.o',)
         else:
             scan_project=scan
@@ -173,9 +173,12 @@ def execute(request, out, job_id=None):
             patchfile=out/'candidate.patch';patchfile.write_text(diff,encoding='utf-8')
             save(out/'repair-plan.json',edits)
             stage('repair',target_sha,{'edits':edits,'input_report':artifact(out/(md_envelope['kind']+'.json'),out,job_id)},[patchfile,out/'repair-plan.json'])
-            verdict=validate(target,patchfile,out/'validation',
-                             expected_output=request.get('expected_output','1'),
-                             probe=request.get('probe'))
+            if profile in ('E3_SINGLE_SOURCE_052','E3_SINGLE_SOURCE'):
+                verdict=validate_patch(target,patchfile,out/'validation')
+            else:
+                verdict=validate(target,patchfile,out/'validation',
+                                 expected_output=request.get('expected_output','1'),
+                                 probe=request.get('probe'))
             if not verdict['accepted']:
                 raise Failure('REPAIR_REJECTED',str(verdict))
             final=full(target,out/'final-full')

@@ -54,7 +54,8 @@ def snapshot(repo, revision, target, logs, profile=None):
             logs / (target.name + '-clone.log'))
     command(['git', 'checkout', '--detach', head], target, logs / (target.name + '-checkout.log'))
     names = {p.name for p in target.glob('*.c')}
-    required = {'main.c'} if profile == 'E3_SINGLE_SOURCE_052' else {'main.c', 'helper.c'}
+    single_source = profile in ('E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE')
+    required = {'main.c'} if single_source else {'main.c', 'helper.c'}
     if names != required or not (target / 'config.h').is_file():
         raise ValueError('Unsupported teaching project profile')
     return head
@@ -84,6 +85,9 @@ def execute(request, out):
         raise ValueError('Output must be inside work/')
     repo = host_path(request['repo'])
     candidate = host_path(request['candidate'])
+    profile = request.get('profile')
+    if profile not in (None, 'E3_SINGLE_SOURCE_052', 'E3_SINGLE_SOURCE'):
+        raise ValueError('Unsupported project profile')
     if not repo.resolve().is_relative_to((ROOT / 'data').resolve()) or not candidate.resolve().is_relative_to((ROOT / 'data').resolve()):
         raise ValueError('Input project and candidate must be in data/')
     out.mkdir(parents=True)
@@ -92,7 +96,6 @@ def execute(request, out):
     result = {'schema_version': 'e14-compose-1', 'job_id': job, 'trace_id': trace,
               'status': 'RUNNING', 'stages': []}
     save(out / 'request.json', request)
-    profile = request.get('profile')
 
     def payload(project, folder, **extra):
         return {'project': container_path(project), 'out': container_path(folder),
