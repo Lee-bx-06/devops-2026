@@ -241,6 +241,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     last = {}
     out_b = pick_out(ROOT / 'work' / 'e13-a09-c1-b-01')
     code, last['e11-b'] = run_pipeline(DEST / 'request-b09.json', out_b, args.python)
+    out_a = pick_out(ROOT / 'work' / 'e13-a09-c1-a-01')
+    code_a, last['e11-a'] = run_pipeline(DEST / 'request-e11-a.json', out_a, args.python)
     check = envelope_check(out_b)
     print('envelope check: ' + json.dumps(check, ensure_ascii=False))
     candidate_sha = sha(DEST / 'candidate.Dockerfile')
@@ -265,7 +267,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('receipt=' + out.relative_to(ROOT).as_posix())
-    ok = (code == 0 and check.get('source_report_matches_expected') is True
+    ok = (code == 0 and code_a == 0 and check.get('source_report_matches_expected') is True
           and check.get('commit_matches_target') is True)
     return 0 if ok else 1
 
