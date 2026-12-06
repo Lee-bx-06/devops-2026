@@ -6,8 +6,11 @@ x-common: &common
   user: "0:0"
   working_dir: /course
   environment:
-    PYTHONPATH: /course/labs/e8e10:/course/labs/e11e12/vendor:/app
+    PYTHONPATH: /course/labs/e8e10:/course/labs/e11e12:/course/labs/e11e12/vendor:/app
     PYTHONDONTWRITEBYTECODE: "1"
+    GIT_CONFIG_COUNT: "1"
+    GIT_CONFIG_KEY_0: "safe.directory"
+    GIT_CONFIG_VALUE_0: "/course"
   volumes:
     - ${E14_ROOT:?set E14_ROOT}:/course
   cpus: 1.0
