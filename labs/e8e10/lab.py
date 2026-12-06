@@ -117,10 +117,18 @@ def validate(p, patchfile, evidence, fail_test=False, expected_output='1', probe
             (sandbox/probe['file']).write_text(probe['text'])
             (evidence/'incremental.log').write_text(run(['make','app'],sandbox))
             checks['header_change']=run(['./app'],sandbox).strip()==probe['expected']
-        else:
+        elif 'VALUE' in (sandbox/'config.h').read_text(encoding='utf-8'):
+            # E8-E10 老 profile：保持 VALUE 1 → 2 的输出判据
             (sandbox/'config.h').write_text('#define VALUE 2\n')
             (evidence/'incremental.log').write_text(run(['make','app'],sandbox))
             checks['header_change']=run(['./app'],sandbox).strip()=='2'
+        else:
+            # 通用 profile（BASE/FEATURE 等）：只要求"改头文件后 main.o 必须重编译"
+            text=(sandbox/'config.h').read_text(encoding='utf-8')
+            (sandbox/'config.h').write_text(text+'\n#define PROBE_MARK 1\n',encoding='utf-8')
+            log=run(['make','app'],sandbox)
+            (evidence/'incremental.log').write_text(log)
+            checks['header_change']='main.o' in log
         recheck=scan(sandbox); save(evidence/'recheck.json',recheck)
         checks['no_missing']=not any(f['type']=='MISSING' for f in recheck['findings'])
     except (ValueError,subprocess.TimeoutExpired) as ex: error=str(ex)

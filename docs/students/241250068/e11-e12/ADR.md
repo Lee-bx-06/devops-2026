@@ -22,6 +22,7 @@
   - apt 源改为"国内源优先、探测失败回退上游"：`apt-get update` 对部分索引失败只告警（退出码 0），因此用 `apt-cache policy <pkg> | grep -q 'Candidate: [0-9]'` 判断索引是否真可用；代价是境外环境多一次约 20–40 秒的失败探测。
   - 组内 `prepare_real_241250052.py` 会整目录复制 `e3/fixtures/commits/C1`，本轮新增的 `Dockerfile.broken` 会覆盖 fixture 自带 broken；改为复制时跳过该文件，并要求候选从 broken 派生（COPY/CMD 原样、仅在 `RUN make app` 前加工具链 RUN）。
   - 未采用"把 broken 迁到 `labs/e11e12/fixtures/` 并给 pipeline 加 `broken` 字段"（更干净）：会让 target 提交与已有证据 `work/e12-real-02`（target=`ee53cb8`）不一致，需要重跑并更换全部 job_id/trace_id，收益不足以抵消返工。
+  - `validate` 探针策略：显式 `probe` 优先；含 `VALUE` 的项目沿用旧判据；其余项目用"重编译证据"而非"输出值"判定头文件变化，避免要求每个 profile 都自定义输出常量，也避免为 `E3_SINGLE_SOURCE*` 逐个改 prepare 脚本。
 
 ## 代价与覆盖范围
 
@@ -32,6 +33,6 @@
 
 ## 兼容性与测试
 
-- 契约测试 `Ran 20 tests OK`（基线 10 + 组员 2 + 本人 8）；E8–E10 回归 `Ran 14 tests OK`；固定样例 `e11-a / e11-b / e12` 三条回归退出码 0。
+- 契约测试 `Ran 23 tests OK`（基线 10 + 组员 5 + 本人 8）；E8–E10 回归 `Ran 14 tests OK`；固定样例 `e11-a / e11-b / e12` 三条回归退出码 0。
 - 真实项目 `work/e12-real-02` 五阶段 SUCCEEDED，`final-full/findings.json` 为空。
 - 回滚方式：`git revert` 对应提交即可恢复原双文件 profile（新参数均为可选、默认值等于旧行为）。
