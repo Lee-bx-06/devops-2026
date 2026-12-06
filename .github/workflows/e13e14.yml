@@ -47,6 +47,7 @@ jobs:
           echo "E14_IMAGE=$(docker image inspect course-e11e12:999999999 --format '{{.Id}}')" >> "$GITHUB_ENV"
           python3 run_e11e12.py prepare
           python3 run_e11e12.py prepare-real
+          python3 run_e11e12.py prepare-b2-real
           python3 labs/e13e14/prepare_b2_e13_project.py
       - name: Start four services and run E2E fixture
         run: |
