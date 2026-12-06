@@ -10,7 +10,7 @@ x-common: &common
     PYTHONDONTWRITEBYTECODE: "1"
     GIT_CONFIG_COUNT: "1"
     GIT_CONFIG_KEY_0: "safe.directory"
-    GIT_CONFIG_VALUE_0: "/course"
+    GIT_CONFIG_VALUE_0: "*"
   volumes:
     - ${E14_ROOT:?set E14_ROOT}:/course
   cpus: 1.0
