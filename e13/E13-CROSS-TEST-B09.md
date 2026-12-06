@@ -7,6 +7,8 @@
 | 仓库 | `https://github.com/Lee-bx-06/devops-2026` |
 | 验证分支 | `student/241250052/e13-e14` |
 | 本组验证起点 | `3c0ddcdee586432284ead06e4a52add33b50c3be` |
+| Draft PR | https://github.com/Lee-bx-06/devops-2026/pull/71 |
+| CI 成功运行 | https://github.com/Lee-bx-06/devops-2026/actions/runs/47639274283 |
 | B09 真实项目 base | `dddee0297412d1a7e0c3eadadca6e947b515fabb` |
 | B09 真实项目 target | `1829fa2593ab209f53beecc0f781f1b5e0ab5a9f` |
 | 项目 profile / 预期输出 | `E3_SINGLE_SOURCE_052` / `12` |
@@ -39,11 +41,11 @@ B09 项目由团队已发布的 E3 C0/C1 源文件重建为本地 base/target �
 
 ## 回归
 
-导入 E13/E14 代码并增加报告传输 SHA 校验后，镜像内完整回归 `Ran 12 tests`、`OK`。新增 3 项交接测试也全部通过。E11-A 真实请求 `job-cabbb6fd9355484a8fd438ee186c1fb2` 和 E12 真实请求 `job-d3900117619f47bfac1e537f3fb5df9b` 均成功。
+导入 E13/E14 代码并增加报告传输 SHA 校验后，镜像内完整回归 `Ran 12 tests`、`OK`。新增 3 项交接测试也全部通过。E11-A 真实请求 `job-cabbb6fd9355484a8fd438ee186c1fb2` 和 E12 真实请求 `job-d3900117619f47bfac1e537f3fb5df9b` 均成功。GitHub Actions `47639274283` 的 contracts 与 four-services 两个作业全部成功，四服务固定样例 E2E 已在远端 runner 通过。
 
 ## 门禁结论
 
 - 阻断 Issue 数量：不新增，亦未发现本组测试中的新增阻断缺陷。
 - 已提交的缺陷修复：报告传输增加可选 `fixed_report_sha256` 字节校验；E14 四容器补单单源 profile 适配。
-- 未解决阻断项：A09 真实项目双向 C1/C5/C7 复现、教师隐藏测试摘要、目标提交上的远端 CI 绿色记录。
-- 最终判定：**阻断 / 候选待发布**。需要 A09 和教师材料到位后，在最终合并提交上重跑门禁；当前不得创建或移动 `v0.9-rc`。
+- 未解决阻断项：A09 真实项目双向 C1/C5/C7 复现和教师隐藏测试摘要；Draft PR 尚未合并。
+- 最终判定：**阻断 / 候选待发布**。CI 已通过；需要 A09 和教师材料到位后，在最终合并提交上重跑门禁；当前不得创建或移动 `v0.9-rc`。

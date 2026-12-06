@@ -11,5 +11,7 @@
 - `work/e13-c7-real-failed/`、`work/e13-c7-real-success/`：失败隔离。
 - `work/e13-evidence/baseline-tests.log`：完整回归基线。
 - `work/e13e14-secret-scan.txt`：工作区、Git 历史和固定镜像 Secret 扫描。
+- `work/e13e14-final-contract-tests.log`、`work/e13e14-final-regression.log`：最终回归。
+- `ci-run.txt`：远端 E13-E14 双作业成功运行。
 
 `e13/requests/` 保存本轮请求和错误 Patch 的副本。A09 的真实仓库请求和双向测试目录尚未取得，不能以 `data/e13-live-report-from-A` 的本组角色交接结果代替。
